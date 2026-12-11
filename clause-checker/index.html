@@ -9,11 +9,14 @@
   :root {
     --bg: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --sub: #6e6e73; --faint: #86868b;
     --hair: #d2d2d7; --soft: #e8e8ed; --blue: #0071e3; --blue-ink: #0066cc; --red: #d70015;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", Arial, sans-serif;
+    --font-sc: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
     --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.47; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  /* Chinese text must use Simplified Chinese glyphs, not Japanese ones */
+  :lang(zh-CN) { font-family: var(--font-sc); }
   a { color: var(--blue-ink); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .topbar { max-width: 800px; margin: 0 auto; padding: 20px 22px 0; font-size: 0.88rem; }
@@ -168,7 +171,7 @@
   <section class="panel">
     <div class="seg" role="tablist">
       <button id="tab-en" class="on" type="button">English</button>
-      <button id="tab-cn" type="button">中文</button>
+      <button id="tab-cn" type="button" lang="zh-CN">中文</button>
     </div>
     <div class="row">
       <div><label class="lbl" id="good-lbl" for="good">Well-drafted examples</label><select id="good"></select></div>
@@ -197,12 +200,12 @@
         <li>Mainland China seat with rules but no institution (<i>Zueblin</i>)</li>
       </ul></div>
       <div><h4>PRC law</h4><ul>
-        <li>或裁或诉 (2006 Interpretation art. 7)</li>
+        <li><span lang="zh-CN">或裁或诉</span> (2006 Interpretation art. 7)</li>
         <li>Rules without an institution (art. 4)</li>
-        <li>Two or more institutions (art. 5); &ldquo;违约方所在地&rdquo; (art. 6)</li>
+        <li>Two or more institutions (art. 5); &ldquo;<span lang="zh-CN">违约方所在地</span>&rdquo; (art. 6)</li>
         <li>Name errors, judged by whether the institution is identifiable (art. 3)</li>
         <li>Institution left to later agreement (Arbitration Law arts. 27, 29)</li>
-        <li>Appeals or approvals that break 一裁终局 (Arbitration Law arts. 10, 70)</li>
+        <li>Appeals or approvals that break <span lang="zh-CN">一裁终局</span> (Arbitration Law arts. 10, 70)</li>
         <li>Missing seat (Arbitration Law art. 81)</li>
       </ul></div>
     </div>
@@ -308,6 +311,8 @@ function setLang(l) {
   fillSelect($('bad'), u.bad, u.none);
   $('clause').placeholder = u.ph;
   $('go').textContent = u.btn;
+  const tag = l === 'cn' ? 'zh-CN' : 'en';
+  for (const id of ['clause', 'good', 'bad', 'good-lbl', 'bad-lbl', 'go']) $(id).lang = tag;
   if (l === 'cn') getJieba();
 }
 
@@ -445,6 +450,7 @@ function render(text, isCn, result, prob) {
   const issues = main + (tips.length
     ? `<details class="tips"><summary>${T.more(tips.length)}</summary>${tips.map(card).join('')}</details>` : '');
 
+  $('results').lang = isCn || containsChinese(text) ? 'zh-CN' : 'en';
   $('results').innerHTML = `
     <div class="report">
       <div class="verdict-box v-${sev}">
