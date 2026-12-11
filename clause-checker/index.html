@@ -77,29 +77,36 @@
 
   #results { margin-top: 20px; }
   .report { background: var(--card); border-radius: 18px; overflow: hidden; }
-  .summary { display: grid; grid-template-columns: 1fr 1fr; }
-  .stat { padding: 24px 26px; }
-  .stat + .stat { border-left: 1px solid var(--soft); }
-  .stat .cap { font-size: 0.8125rem; font-weight: 500; color: var(--faint); margin-bottom: 8px; }
-  .verdict { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-  .sev-high { color: var(--red); } .sev-medium { color: var(--ink); } .sev-low { color: var(--ink); }
-  .count { font-size: 0.9375rem; color: var(--sub); margin-top: 4px; }
-  .prob { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-  .prob small { font-size: 0.9375rem; font-weight: 400; color: var(--sub); margin-left: 6px; letter-spacing: -0.01em; }
-  .track { height: 4px; background: var(--soft); border-radius: 2px; margin: 14px 0 8px; position: relative; }
-  .fill { height: 100%; border-radius: 2px; background: var(--blue); transition: width .4s ease; }
-  .note { font-size: 0.8125rem; color: var(--faint); line-height: 1.4; }
-  .detected { font-size: 0.8125rem; color: var(--faint); padding: 12px 26px; border-top: 1px solid var(--soft); }
-  .issues-h { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; padding: 26px 26px 6px; border-top: 1px solid var(--soft); }
-  .issue { padding: 16px 26px 18px; margin: 0 0 0 0; }
-  .issue + .issue { border-top: 1px solid var(--soft); margin-left: 26px; padding-left: 0; }
-  .badge { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
-  .badge.sev-high { color: var(--red); } .badge.sev-medium { color: var(--ink); } .badge.sev-low { color: var(--faint); }
+  :root { --green: #1f7a35; --green-bg: #eaf7ee; --amber: #8a6100; --amber-bg: #fff6dc; --red-bg: #fff0f1; --amber-bar: #e0b400; --green-bar: #34a853; }
+  .verdict-box { padding: 26px 26px 22px; }
+  .v-high { background: var(--red-bg); } .v-medium { background: var(--amber-bg); } .v-low { background: var(--green-bg); }
+  .v-title { display: flex; align-items: center; gap: 10px; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .v-title .ic { width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 0.9375rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .v-high .v-title { color: var(--red); } .v-high .ic { background: var(--red); }
+  .v-medium .v-title { color: var(--amber); } .v-medium .ic { background: var(--amber-bar); }
+  .v-low .v-title { color: var(--green); } .v-low .ic { background: var(--green-bar); }
+  .v-sub { font-size: 0.9375rem; color: var(--ink); margin-top: 8px; }
+  .mix { margin-top: 18px; }
+  .mix-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: rgba(0,0,0,0.06); gap: 2px; }
+  .mix-bar span { height: 100%; }
+  .seg-high { background: var(--red); } .seg-medium { background: var(--amber-bar); } .seg-low { background: #c7c7cc; }
+  .mix-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 0.8125rem; color: var(--sub); }
+  .mix-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .issue { padding: 20px 26px; border-top: 1px solid var(--soft); }
+  .badge { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 980px; margin-bottom: 8px; }
+  .badge.sev-high { color: var(--red); background: var(--red-bg); } .badge.sev-medium { color: var(--amber); background: var(--amber-bg); } .badge.sev-low { color: var(--sub); background: var(--bg); }
   .iname { display: block; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.015em; color: var(--ink); }
   .match { font-family: var(--mono); font-size: 0.8125rem; color: var(--sub); background: var(--bg); border-radius: 8px; padding: 6px 10px; display: inline-block; margin: 10px 0 2px; word-break: break-word; }
   .imsg { font-size: 0.9375rem; color: var(--sub); margin-top: 6px; line-height: 1.5; }
-  .ok { font-size: 0.9375rem; color: var(--sub); padding: 18px 26px 22px; border-top: 1px solid var(--soft); }
-  .disc { font-size: 0.8125rem; color: var(--faint); margin: 14px 4px 0; }
+  .basis { margin-top: 10px; font-size: 0.8125rem; color: var(--ink); }
+  .basis b { font-weight: 600; color: var(--sub); margin-right: 6px; }
+  .tips > summary { border-top: 1px solid var(--soft); padding: 14px 26px; cursor: pointer; list-style: none; font-size: 0.9375rem; color: var(--blue-ink); }
+  .tips > summary::-webkit-details-marker { display: none; }
+  .tech { border-top: 1px solid var(--soft); padding: 12px 26px; font-size: 0.75rem; color: var(--faint); }
+  .tech summary { cursor: pointer; list-style: none; }
+  .tech summary::-webkit-details-marker { display: none; }
+  .tech p { margin-top: 6px; line-height: 1.45; }
+  .disc { font-size: 0.6875rem; color: var(--faint); margin: 10px 4px 0; }
   footer { max-width: 800px; margin: 0 auto; padding: 0 22px 44px; font-size: 0.8125rem; color: var(--faint); line-height: 1.5; }
   footer .fb { font-size: 0.9375rem; color: var(--sub); margin-bottom: 14px; }
   .report-fb { font-size: 0.8125rem; margin: 6px 4px 0; }
@@ -116,10 +123,9 @@
     .below { margin-top: 32px; }
     .panel { padding: 18px; border-radius: 16px; }
     .report { border-radius: 16px; }
-    .row, .summary { grid-template-columns: 1fr; }
-    .stat + .stat { border-left: 0; border-top: 1px solid var(--soft); }
-    .stat, .detected, .issues-h, .issue, .ok { padding-left: 18px; padding-right: 18px; }
-    .issue + .issue { margin-left: 18px; padding-left: 0; }
+    .row { grid-template-columns: 1fr; }
+    .verdict-box, .issue, .tech, .tips > summary { padding-left: 18px; padding-right: 18px; }
+    .v-title { font-size: 1.5rem; }
     .btn { width: 100%; }
   }
 </style>
@@ -195,9 +201,9 @@
         <li>Rules without an institution (art. 4)</li>
         <li>Two or more institutions (art. 5); &ldquo;违约方所在地&rdquo; (art. 6)</li>
         <li>Name errors, judged by whether the institution is identifiable (art. 3)</li>
-        <li>Institution left to later agreement (Arbitration Law arts. 16, 18)</li>
-        <li>Appeals or approvals that break 一裁终局 (arts. 9, 57)</li>
-        <li>Missing seat, read with the new Arbitration Law art. 81 (2026)</li>
+        <li>Institution left to later agreement (Arbitration Law arts. 27, 29)</li>
+        <li>Appeals or approvals that break 一裁终局 (Arbitration Law arts. 10, 70)</li>
+        <li>Missing seat (Arbitration Law art. 81)</li>
       </ul></div>
     </div>
   </details>
@@ -205,9 +211,8 @@
   <details class="more">
     <summary>How accurate is it</summary>
     <div class="desc">
-      <p>Labels follow one written test: a clause is defective if the problem could invalidate it or realistically start a jurisdictional fight. Gaps the chosen institution&rsquo;s rules fill, such as the seat or the language, are reported as advisory notes, so institutions&rsquo; own model clauses come out low risk.</p>
-      <p>On 51 clauses written and labelled before the rules saw them (published model clauses and fact patterns from reported cases), the first blind run scored 80% in English and 81% in Chinese. The gaps it exposed have since been fixed. A word-pattern model trained on 360 labelled clauses gives a second signal; the rule engine gives the verdict.</p>
-      <p>A portfolio project, not legal advice.</p>
+      <p>The verdicts come from legal rules, not from data. Each check is written from a statute, institutional rule or reported case: for Chinese clauses, the PRC Arbitration Law (2025 revision) and the Supreme People&rsquo;s Court&rsquo;s 2006 Interpretation; for English clauses, institutional rules and reported decisions. The sources are listed under &ldquo;What it checks&rdquo; and shown with each finding.</p>
+      <p>Labelled clauses are used only to test the rules. On 51 clauses written and labelled before the rules saw them (published model clauses and fact patterns from reported cases), the first blind run scored 80% in English and 81% in Chinese, and the gaps it exposed have since been fixed. Gaps an institution&rsquo;s rules fill, such as the seat or the language, are reported as suggestions, so institutions&rsquo; own model clauses come out without defects.</p>
     </div>
   </details>
 
@@ -365,46 +370,92 @@ function feedbackHref(isCn, result) {
     '&body=' + encodeURIComponent(lines.join('\n'));
 }
 
-function render(text, isCn, result, prob) {
-  const n = result.flags.length;
-  const sevOf = { 'High risk': 'high', 'Moderate risk': 'medium', 'Low risk': 'low', '高风险': 'high', '中等风险': 'medium', '低风险': 'low' }[result.level];
-  const adviceOnly = n > 0 && result.flags.every((f) => f.severity === 'low');
-  const count = isCn
-    ? (!n ? '未发现问题' : adviceOnly ? `无实质缺陷 · ${n} 项改进建议` : `检测到 ${n} 项问题`)
-    : (!n ? 'No issues found' : adviceOnly ? `No defects · ${n} advisory note${n !== 1 ? 's' : ''}` : `${n} issue${n !== 1 ? 's' : ''} detected`);
-  const pct = Math.round(prob * 100);
-  const plabel = isCn ? `${pct}%<small>与瑕疵条款的相似度</small>` : `${pct}%<small>similar to defective clauses</small>`;
-  const pnote = isCn
-    ? `词频模型，基于${nTrain}条标注条款训练，作为辅助参考；结论以规则引擎为准`
-    : `Word-pattern model trained on ${nTrain} labeled clauses. A second signal; the rule engine gives the verdict.`;
+// Display-only: the provision or case behind each finding, where the law is specific.
+const BASIS = {
+  'Institutional Designation — named institution and cited rules conflict': 'ICC Rules art. 1(2); Insigma v Alstom [2009] SGCA 24',
+  'Institutional Designation — PRC seat but no institution named': 'PRC Arbitration Law art. 27; SPC reply [2003] Min Si Ta Zi No. 23 (Züblin)',
+  'Structural Defects — one party controls the tribunal': 'New York Convention art. V(1)(d)',
+  'Structural Defects — unilateral option clause': 'Cour de cassation, 1re civ., 26 Sept. 2012 (Rothschild)',
+  'Missing Procedural Elements — unworkable tribunal composition (even number)': 'Arbitration Act 1996 (England) s. 15(2)',
+  '或裁或诉': '最高人民法院《关于适用〈仲裁法〉若干问题的解释》第七条',
+  '仅约定仲裁规则未约定机构': '最高人民法院《关于适用〈仲裁法〉若干问题的解释》第四条',
+  '条件性约定仲裁机构': '最高人民法院《关于适用〈仲裁法〉若干问题的解释》第六条',
+  '地名+仲裁机构表述不明确': '最高人民法院《关于适用〈仲裁法〉若干问题的解释》第六条',
+  '约定两个以上仲裁机构': '最高人民法院《关于适用〈仲裁法〉若干问题的解释》第五条',
+  '仲裁机构名称无法识别': '最高人民法院《关于适用〈仲裁法〉若干问题的解释》第三条',
+  '仲裁机构名称不准确': '最高人民法院《关于适用〈仲裁法〉若干问题的解释》第三条',
+  '未约定仲裁机构': '《仲裁法》第二十七条、第二十九条',
+  '违反一裁终局': '《仲裁法》第十条',
+  '裁决生效附加条件': '《仲裁法》第七十条',
+  '仲裁庭组成违反法定程序': '《仲裁法》第九条、第七十一条',
+  '仲裁庭人数为偶数': '《仲裁法》第四十二条',
+  '未约定仲裁地': '《仲裁法》第八十一条',
+  '仲裁协议效力争议交由法院': '《仲裁法》第三十一条',
+};
 
-  const badges = isCn ? { high: '严重缺陷', medium: '注意事项', low: '建议改进' } : { high: 'Critical', medium: 'Warning', low: 'Advisory' };
+function render(text, isCn, result, prob) {
+  const flags = result.flags;
+  const counts = { high: 0, medium: 0, low: 0 };
+  flags.forEach((f) => { counts[f.severity] += 1; });
+  const sev = counts.high ? 'high' : counts.medium ? 'medium' : 'low';
+  const T = isCn ? {
+    high: ['存在严重缺陷', '可能导致条款无效或无法执行，签约前应修改。'],
+    medium: ['需要注意', '条款大概率有效，但这类措辞容易引发争议。'],
+    low: ['未发现缺陷', '按本工具检查的项目，未发现会影响效力的问题。'],
+    leg: { high: '严重缺陷', medium: '需要注意', low: '改进建议' },
+    legN: (k) => ({ high: '项严重缺陷', medium: '项需要注意', low: '条改进建议' })[k],
+    more: (n) => `查看 ${n} 条改进建议`,
+    basis: '依据', tech: '技术细节', lang: '识别语言：中文',
+    ml: `词频模型参考值：与瑕疵条款的相似度 ${Math.round(prob * 100)}%（基于${nTrain}条标注条款训练，仅作辅助；结论以法律规则为准）。`,
+    disc: '学术与作品集项目，不构成法律意见。', fb: '结果不对或有遗漏？告诉我',
+  } : {
+    high: ['Serious defect', 'This could make the clause invalid or unenforceable. Fix it before signing.'],
+    medium: ['Needs attention', 'The clause is likely valid, but this wording invites a dispute.'],
+    low: ['No defects found', 'Nothing that affects validity was found in the checks run.'],
+    leg: { high: 'Serious', medium: 'Needs attention', low: 'Suggestion' },
+    legN: (k, n) => ({ high: 'serious', medium: n === 1 ? 'needs attention' : 'need attention', low: n === 1 ? 'suggestion' : 'suggestions' })[k],
+    more: (n) => `Show ${n} suggestion${n === 1 ? '' : 's'}`,
+    basis: 'Legal basis', tech: 'Technical detail', lang: 'Language detected: English',
+    ml: `Word-pattern model: ${Math.round(prob * 100)}% similar to defective examples (trained on ${nTrain} labeled clauses; a secondary signal, the legal rules give the verdict).`,
+    disc: 'Academic / portfolio project. Not legal advice.', fb: 'Result look wrong or incomplete? Tell me',
+  };
+  const icon = { high: '!', medium: '!', low: '✓' }[sev];
+  const total = flags.length;
+  const mix = total ? `
+      <div class="mix">
+        <div class="mix-bar">${['high', 'medium', 'low'].filter((k) => counts[k]).map((k) => `<span class="seg-${k}" style="flex:${counts[k]}"></span>`).join('')}</div>
+        <div class="mix-legend">${['high', 'medium', 'low'].map((k) => `<span><i class="seg-${k}"></i>${counts[k]} ${T.legN(k, counts[k])}</span>`).join('')}</div>
+      </div>` : '';
   const order = { high: 0, medium: 1, low: 2 };
-  const issues = [...result.flags].sort((a, b) => order[a.severity] - order[b.severity]).map((f) => `
-    <div class="issue ${f.severity}">
-      <span class="badge sev-${f.severity}">${badges[f.severity]}</span>
+  const card = (f) => {
+    const basis = BASIS[f.category];
+    return `
+    <div class="issue">
+      <span class="badge sev-${f.severity}">${T.leg[f.severity]}</span>
       <span class="iname">${escapeHtml(f.category)}</span>
       ${f.matched_text ? `<div class="match">&ldquo;${escapeHtml(f.matched_text)}&rdquo;</div>` : ''}
       <div class="imsg">${escapeHtml(f.message)}</div>
-    </div>`).join('');
+      ${basis ? `<div class="basis"><b>${T.basis}</b>${escapeHtml(basis)}</div>` : ''}
+    </div>`;
+  };
+  const sorted = [...flags].sort((a, b) => order[a.severity] - order[b.severity]);
+  const main = sorted.filter((f) => f.severity !== 'low').map(card).join('');
+  const tips = sorted.filter((f) => f.severity === 'low');
+  // Suggestions are folded so serious findings stand out.
+  const issues = main + (tips.length
+    ? `<details class="tips"><summary>${T.more(tips.length)}</summary>${tips.map(card).join('')}</details>` : '');
 
   $('results').innerHTML = `
     <div class="report">
-      <div class="summary">
-        <div class="stat"><div class="cap">Rule engine · 规则引擎</div>
-          <div class="verdict sev-${sevOf}">${result.level}</div><div class="count">${count}</div></div>
-        <div class="stat"><div class="cap">ML classifier · 机器学习分类器</div>
-          <div class="prob">${plabel}</div>
-          <div class="track"><div class="fill" style="width:${(prob * 100).toFixed(1)}%"></div></div>
-          <div class="note">${pnote}</div></div>
+      <div class="verdict-box v-${sev}">
+        <div class="v-title"><span class="ic">${icon}</span>${T[sev][0]}</div>
+        <div class="v-sub">${T[sev][1]}</div>${mix}
       </div>
-      <div class="detected">Detected language: ${isCn ? 'Chinese · 中文' : 'English · 英文'}</div>
-      ${n === 0
-        ? `<div class="ok">${isCn ? '未检测到常见条款瑕疵。本工具仅检测已知结构性问题，不构成法律意见。' : 'No common drafting defects detected. This tool checks for known structural patterns only and does not constitute legal advice.'}</div>`
-        : `<div class="issues-h">${adviceOnly ? (isCn ? `${n} 项改进建议` : `${n} advisory note${n !== 1 ? 's' : ''}`) : (isCn ? `检测到 ${n} 项问题，按严重程度排列` : `${n} issue${n !== 1 ? 's' : ''} found, ordered by severity`)}</div>${issues}`}
+      ${issues}
+      <details class="tech"><summary>${T.tech} ›</summary><p>${isCn ? T.lang : (containsChinese(text) ? '' : T.lang)}</p><p>${T.ml}</p></details>
     </div>
-    <div class="disc">${isCn ? '学术与作品集项目，不构成法律意见，不能替代专业律师审查。' : 'Academic / portfolio project · not a substitute for legal advice.'}</div>
-    <div class="report-fb"><a href="${feedbackHref(isCn, result)}">${isCn ? '结果不对或有遗漏？告诉我' : 'Result look wrong or incomplete? Tell me'}</a></div>`;
+    <div class="disc">${T.disc}</div>
+    <div class="report-fb"><a href="${feedbackHref(isCn, result)}">${T.fb}</a></div>`;
   if (window.innerWidth < 640) $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 

@@ -148,7 +148,7 @@ function check_prc_seat_without_institution(text) {
     "Institutional Designation — PRC seat but no institution named", "high",
     `The clause appears to place the arbitration in mainland China (${place}) ` +
     "but only adopts a set of rules without naming an institution. " +
-    "Article 16 of the PRC Arbitration Law requires a chosen arbitration " +
+    "Article 27 of the PRC Arbitration Law requires a chosen arbitration " +
     "commission, and the Supreme People's Court held a clause reading " +
     "'Arbitration: ICC Rules, Shanghai shall apply' invalid (Zueblin, " +
     "[2003] Min Si Ta Zi No. 23). Name the institution expressly, e.g. " +
