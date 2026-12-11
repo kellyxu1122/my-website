@@ -9,7 +9,7 @@
   :root {
     --bg: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --sub: #6e6e73; --faint: #86868b;
     --hair: #d2d2d7; --soft: #e8e8ed; --blue: #0071e3; --blue-ink: #0066cc; --red: #d70015;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", Arial, sans-serif;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
     --font-sc: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
     --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   }
@@ -34,6 +34,7 @@
   main > .panel + #results + .sec { margin-top: 56px; }
   .sec > h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.4; }
   .sec .desc { margin-top: 0; max-width: none; }
+  .sec .desc p { text-wrap: pretty; }
   .try { font-size: 0.875rem; color: var(--faint); }
   .ex-run { border: 0; background: none; padding: 0; font: inherit; font-size: inherit; color: var(--blue-ink); cursor: pointer; }
   .ex-run:hover { text-decoration: underline; }
@@ -45,22 +46,15 @@
   .scope dd { font-size: 0.875rem; color: var(--sub); line-height: 1.45; margin-top: 1px; }
   .scope .src { font-size: 0.8125rem; color: var(--sub); margin-top: 14px; line-height: 1.45; }
   .note { font-size: 0.8125rem; color: var(--faint); line-height: 1.5; margin-top: 20px; }
-  .stats { width: 100%; border-collapse: collapse; margin: 18px 0 20px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .stats { width: 100%; max-width: 480px; border-collapse: collapse; margin: 18px 0 20px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
   .stats th, .stats td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--soft); }
   .stats thead th { font-size: 0.8125rem; font-weight: 500; color: var(--faint); border-bottom-color: var(--hair); }
   .stats td { color: var(--ink); }
   .stats td:first-child { color: var(--sub); padding-right: 16px; }
-  .stats th:not(:first-child), .stats td:not(:first-child) { text-align: right; width: 22%; }
-  .stats caption { caption-side: bottom; text-align: left; font-size: 0.8125rem; color: var(--faint); padding-top: 10px; line-height: 1.5; }
-  .more { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 16px 0; margin: 0; }
-  .more summary { display: flex; font-size: 1.0625rem !important; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
-  .more summary::-webkit-details-marker { display: none; }
-  .more summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint); transform: rotate(45deg); transition: transform .2s; }
-  .more[open] summary::after { transform: rotate(225deg); }
+  .stats th:not(:first-child), .stats td:not(:first-child) { text-align: right; width: 84px; }
+  .stats caption { caption-side: bottom; text-wrap: pretty; text-align: left; font-size: 0.8125rem; color: var(--faint); padding-top: 10px; line-height: 1.5; }
   .desc { font-size: 0.9375rem; color: var(--sub); line-height: 1.55; margin-top: 14px; max-width: 640px; }
   .desc p + p, .desc ul + p { margin-top: 12px; }
-  .desc h4 { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin: 18px 0 8px; }
-  .desc h4:first-child { margin-top: 0; }
   .desc b { font-weight: 600; color: var(--ink); }
 
   .panel { background: var(--card); border-radius: 18px; padding: 26px; }
@@ -102,8 +96,6 @@
   .imsg { font-size: 0.9375rem; color: var(--sub); margin-top: 6px; line-height: 1.5; }
   .basis { margin-top: 10px; font-size: 0.8125rem; color: var(--ink); }
   .basis b { font-weight: 600; color: var(--sub); margin-right: 6px; }
-  .tips > summary { border-top: 1px solid var(--soft); padding: 14px 26px; cursor: pointer; list-style: none; font-size: 0.9375rem; color: var(--blue-ink); }
-  .tips > summary::-webkit-details-marker { display: none; }
   .tech { border-top: 1px solid var(--soft); padding: 12px 26px; font-size: 0.75rem; color: var(--faint); }
   .tech summary { cursor: pointer; list-style: none; }
   .tech summary::-webkit-details-marker { display: none; }
@@ -130,7 +122,7 @@
     .panel { padding: 18px; border-radius: 16px; }
     .report { border-radius: 16px; }
     .row { grid-template-columns: 1fr; }
-    .verdict-box, .issue, .tech, .tips > summary { padding-left: 18px; padding-right: 18px; }
+    .verdict-box, .issue, .tech { padding-left: 18px; padding-right: 18px; }
     .v-title { font-size: 1.5rem; }
     .btn { width: 100%; }
   }
@@ -175,11 +167,11 @@
         <div class="cc" id="cc-en">
       <h3>English clauses &middot; international practice</h3>
       <dl>
-        <dt>Agreement to arbitrate</dt><dd>Mandatory and exclusive, or optional and shared with the courts?</dd>
-        <dt>Institution and rules</dt><dd>One real institution, with rules that belong to it?</dd>
+        <dt>Agreement to arbitrate</dt><dd>Binding and exclusive, or merely an option?</dd>
+        <dt>Institution and rules</dt><dd>One real institution, and rules that match it?</dd>
         <dt>Key terms</dt><dd>Seat, scope, tribunal, language and governing law</dd>
         <dt>Steps before arbitration</dt><dd>A clear point at which arbitration can start?</dd>
-        <dt>The award</dt><dd>Anything that could let it be set aside or resisted?</dd>
+        <dt>The award</dt><dd>Grounds to set it aside or refuse enforcement?</dd>
       </dl>
       <p class="src">Sources: institutional rules, the New York Convention and reported cases.</p>
     </div>
@@ -189,7 +181,7 @@
         <dt>Intent to arbitrate <span lang="zh-CN">请求仲裁的意思表示</span></dt><dd>Only arbitration, or litigation too?</dd>
         <dt>Matters for arbitration <span lang="zh-CN">仲裁事项</span></dt><dd>Is the scope clear and wide enough?</dd>
         <dt>Chosen institution <span lang="zh-CN">选定的仲裁机构</span></dt><dd>Can exactly one institution be identified?</dd>
-        <dt>Procedure and award</dt><dd>Anything that conflicts with the Arbitration Law?</dd>
+        <dt>Procedure and award</dt><dd>Terms that conflict with the Arbitration Law?</dd>
       </dl>
       <p class="src">Sources: PRC Arbitration Law (2025) and the Supreme People&rsquo;s Court&rsquo;s 2006 Interpretation.</p>
     </div>
@@ -202,7 +194,7 @@
     <h2>How it was tested</h2>
     <div class="desc">
       <p>Every check is written from a statute, an institutional rule or a reported case. The rules were then measured against a separate test set of 51 clauses that played no part in writing them: 19 published model clauses from institutions in the United States, Europe, Asia and mainland China, and 32 clauses based on defects found in reported cases.</p>
-      <p>Each test clause was labelled sound or defective before testing, under a written standard: a clause is defective only if a problem could invalidate it or lead to a real dispute over jurisdiction.</p>
+      <p>Before testing, each clause was labelled sound or defective under a written standard. A clause counts as defective only if a problem could invalidate it or start a real dispute over jurisdiction; gaps that institutional rules fill, such as a missing seat, do not count.</p>
       <table class="stats">
         <thead><tr><th></th><th>English</th><th>Chinese</th></tr></thead>
         <tbody>
@@ -212,7 +204,7 @@
         </tbody>
         <caption>The first two rows reflect rules revised after the first run, so the first-run rate is the better guide to clauses the tool has not seen.</caption>
       </table>
-      <p><b>Limits.</b> The test set is small and was written and labelled by the author rather than drawn from real contracts. The two missed English clauses depend on facts outside the text: an institution that does not exist (&ldquo;ICC of Zurich&rdquo;) and arbitrator qualifications no one could meet.</p>
+      <p><b>Limits.</b> The test set is small, and it was written and labelled by the author rather than drawn from real contracts. The two English misses depend on knowledge outside the clause: that the named institution (&ldquo;ICC of Zurich&rdquo;) does not exist, and that no arbitrator could meet the required qualifications.</p>
     </div>
   </section>
 
@@ -220,33 +212,24 @@
     <h2>Why I built it</h2>
     <div class="desc">
       <p>I worked as a case secretary at the Harbin Arbitration Commission, then as a legal product engineer on CIETAC&rsquo;s case management system. Many challenges to arbitral jurisdiction start with drafting rather than a hard legal question: an institution named incorrectly, &ldquo;may&rdquo; where &ldquo;shall&rdquo; was meant, or an option to go to court instead. These defects are easy to miss in review and costly once a dispute begins.</p>
-      <p>The checker applies two separate rule sets, one for international practice under the major institutional rules (ICC, AAA, LCIA, SIAC) and one for the PRC Arbitration Law and the Supreme People&rsquo;s Court&rsquo;s 2006 Interpretation. They are kept apart because the law differs: a clause allowing either arbitration or litigation may be read as a valid arbitration agreement by some common-law courts, but under Article 7 of the 2006 Interpretation it is generally invalid.</p>
+      <p>The checker applies two separate rule sets, one for international practice under the major institutional rules (ICC, AAA, LCIA, SIAC) and one for the PRC Arbitration Law and the Supreme People&rsquo;s Court&rsquo;s 2006 Interpretation. They are kept apart because the law differs: a clause allowing either arbitration or litigation may be read as a valid arbitration agreement by some common-law courts, but under Article 7 of the 2006 Interpretation, Chinese courts generally hold it invalid.</p>
       <p>A machine-learning classifier trained on English and Chinese clauses gives a second opinion. The verdict comes from the rules.</p>
     </div>
   </section>
 
-  <details class="more" id="terms">
-    <summary>Terms &amp; privacy</summary>
+  <section class="sec" id="terms">
+    <h2>Terms &amp; privacy</h2>
     <div class="desc">
-      <h4>Terms of use</h4>
-      <p><b>Not legal advice.</b> This checker is an educational and portfolio project. Its results are general information about common drafting problems, not legal advice, and using it does not create a lawyer-client relationship. Have a qualified lawyer review a clause before you rely on it.</p>
-      <p><b>No guarantee.</b> The rules and the model can miss a problem or flag a clause that is fine. The tool is provided &ldquo;as is,&rdquo; without warranties of any kind. To the extent the law allows, I am not liable for any loss arising from its use.</p>
-      <p><b>Fair use.</b> Please don&rsquo;t present the results to others as professional legal advice, or use the site in a way that disrupts it.</p>
-      <p><b>Code.</b> The source code is on GitHub under the MIT License, so anyone can check the method or reuse it with attribution.</p>
-      <h4>Privacy</h4>
-      <p><b>Your clause.</b> The clause you type is analysed in your browser. It is never sent to a server or stored.</p>
-      <p><b>Visit statistics.</b> The site uses GoatCounter to count visits: pages viewed, referring site and general technical details such as browser and screen size. For each check, only the language and the overall risk level are counted. GoatCounter does not use cookies or keep personal data.</p>
-      <p><b>Emails.</b> If you send feedback, I use your message only to reply and to improve the checker, and I don&rsquo;t share it.</p>
-      <p>Questions: <a href="mailto:kailixu1122@gmail.com">kailixu1122@gmail.com</a>. Last updated December 2026.</p>
+      <p><b>Not legal advice.</b> This is an educational project. Results are general information about common drafting problems and may miss a defect or flag a sound clause. Have a lawyer review any clause before relying on it. The tool is provided as is, without warranty.</p>
+      <p><b>Privacy.</b> Your clause is checked in your browser and is never sent or stored. GoatCounter counts page visits and, for each check, only the language and overall result, without cookies or personal data. Feedback emails are used only to reply and to improve the tool.</p>
+      <p><b>Code.</b> Open source on GitHub under the MIT License. Last updated December 2026.</p>
     </div>
-  </details>
-
-  </div>
+  </section>
 
 </main>
 <footer>
   <p class="fb">Tried it on a real clause? <a id="fb-link" href="mailto:kailixu1122@gmail.com?subject=Arbitration%20Clause%20Checker%20feedback">Tell me what it got right or missed</a>.</p>
-  <p>Built by <a href="../">Kaili Xu</a> · Source on <a href="https://github.com/kellyxu1122/arbitration-clause-checker" target="_blank" rel="noopener">GitHub</a> · The clause you type stays in your browser. The page counts anonymous visits (no cookies, no personal data). <a href="#terms" id="terms-link">Terms &amp; privacy</a></p>
+  <p>Built by <a href="../">Kaili Xu</a> · Source on <a href="https://github.com/kellyxu1122/arbitration-clause-checker" target="_blank" rel="noopener">GitHub</a> · <a href="#terms">Terms &amp; privacy</a></p>
 </footer>
 
 <script type="module">
@@ -326,7 +309,6 @@ $('try-sample').onclick = () => {
   $('clause').value = 'Any and all such disputes shall be finally resolved by arbitration before the Singapore International Arbitration Centre in accordance with the Rules of Arbitration of the International Chamber of Commerce then in effect.';
   run();
 };
-$('terms-link').onclick = () => { $('terms').open = true; };
 
 async function run() {
   const text = $('clause').value;
@@ -405,7 +387,6 @@ function render(text, isCn, result, prob) {
     low: ['未发现缺陷', '按本工具检查的项目，未发现会影响效力的问题。'],
     leg: { high: '严重缺陷', medium: '需要注意', low: '改进建议' },
     legN: (k) => ({ high: '项严重缺陷', medium: '项需要注意', low: '条改进建议' })[k],
-    more: (n) => `查看 ${n} 条改进建议`,
     basis: '依据', tech: '技术细节', lang: '识别语言：中文',
     ml: `词频模型参考值：与瑕疵条款的相似度 ${Math.round(prob * 100)}%（基于${nTrain}条标注条款训练，仅作辅助；结论以法律规则为准）。`,
     disc: '学术与作品集项目，不构成法律意见。', fb: '结果不对或有遗漏？告诉我',
@@ -415,7 +396,6 @@ function render(text, isCn, result, prob) {
     low: ['No defects found', 'Nothing that affects validity was found in the checks run.'],
     leg: { high: 'Serious', medium: 'Needs attention', low: 'Suggestion' },
     legN: (k, n) => ({ high: 'serious', medium: n === 1 ? 'needs attention' : 'need attention', low: n === 1 ? 'suggestion' : 'suggestions' })[k],
-    more: (n) => `Show ${n} suggestion${n === 1 ? '' : 's'}`,
     basis: 'Legal basis', tech: 'Technical detail', lang: 'Language detected: English',
     ml: `Word-pattern model: ${Math.round(prob * 100)}% similar to defective examples (trained on ${nTrain} labeled clauses; a secondary signal, the legal rules give the verdict).`,
     disc: 'Academic / portfolio project. Not legal advice.', fb: 'Result look wrong or incomplete? Tell me',
@@ -442,9 +422,8 @@ function render(text, isCn, result, prob) {
   const sorted = [...flags].sort((a, b) => order[a.severity] - order[b.severity]);
   const main = sorted.filter((f) => f.severity !== 'low').map(card).join('');
   const tips = sorted.filter((f) => f.severity === 'low');
-  // Suggestions are folded so serious findings stand out.
-  const issues = main + (tips.length
-    ? `<details class="tips"><summary>${T.more(tips.length)}</summary>${tips.map(card).join('')}</details>` : '');
+  // Serious findings first, then everything else, all visible.
+  const issues = main + tips.map(card).join('');
 
   $('results').lang = isCn || containsChinese(text) ? 'zh-CN' : 'en';
   $('results').innerHTML = `
