@@ -60,7 +60,6 @@ const alias = (i) => INSTITUTION_ALIASES[i] || i;
 // every major institution's rules fix the seat, language and tribunal size
 // when the clause is silent. Silence on those points is therefore advisory
 // for institutional clauses and serious only for ad hoc clauses.
-const DOMESTIC_INSTITUTIONS = ["american arbitration association", "aaa", "jams"];
 
 const US_JURISDICTIONS = [
   "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
