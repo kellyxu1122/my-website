@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbitration Clause Checker · Kaili Xu</title>
+<meta name="description" content="A bilingual (English / Chinese) tool that flags drafting defects in arbitration clauses.">
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --sub: #6e6e73; --faint: #86868b;
+    --hair: #d2d2d7; --soft: #e8e8ed; --blue: #0071e3; --blue-ink: #0066cc; --red: #d70015;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.47; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue-ink); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .topbar { max-width: 800px; margin: 0 auto; padding: 20px 22px 0; font-size: 0.88rem; }
+  main { max-width: 800px; margin: 0 auto; padding: 0 22px 88px; }
+  .hero { padding: 72px 0 48px; }
+  .eyebrow { font-size: 1.1875rem; font-weight: 600; color: var(--sub); letter-spacing: -0.01em; margin-bottom: 14px; }
+  h1 { font-size: min(3.625rem, calc((100vw - 44px) / 12.8)); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; margin: 0 0 28px; }
+  .lede { font-size: 1.375rem; line-height: 1.38; font-weight: 400; letter-spacing: -0.02em; color: var(--sub); }
+  @media (min-width: 900px) { .lede { white-space: nowrap; } }
+  .lede + .panel { margin-top: 64px; }
+  .below { margin-top: 40px; }
+  .showcase { margin: 0 0 40px; }
+  .showcase .stats { margin-bottom: 0; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0 0 32px; padding-top: 28px; border-top: 1px solid var(--hair); }
+  .point h3 { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .point p { font-size: 0.875rem; color: var(--sub); line-height: 1.45; }
+  .sample { margin: 0; background: var(--card); border-radius: 18px; padding: 22px 24px; }
+  .sample figcaption { font-size: 0.8125rem; font-weight: 500; color: var(--faint); margin-bottom: 10px; }
+  .sample blockquote { font-size: 0.9375rem; color: var(--sub); line-height: 1.55; }
+  .sample mark { background: rgba(215,0,21,0.08); color: var(--ink); border-radius: 4px; padding: 0 3px; }
+  .finding { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--soft); display: grid; gap: 2px; }
+  .f-sev { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--red); }
+  .f-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; }
+  .f-src { font-size: 0.875rem; color: var(--sub); }
+  .link { margin-top: 12px; border: 0; background: none; font: inherit; font-size: 0.9375rem; color: var(--blue-ink); cursor: pointer; padding: 0; }
+  .link:hover { text-decoration: underline; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 32px 0 0; }
+  .stats dt { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .stats dd { font-size: 0.8125rem; color: var(--sub); }
+  .more { border-top: 1px solid var(--hair); padding: 14px 0; margin: 0; }
+  .more:first-of-type { margin-top: 26px; }
+  .more:last-of-type { border-bottom: 1px solid var(--hair); }
+  .more summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 14px; }
+  .cols h4 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 6px; }
+  .cols ul { list-style: none; }
+  .cols li { font-size: 0.875rem; color: var(--sub); line-height: 1.45; padding: 5px 0; border-bottom: 1px solid var(--soft); }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint); transform: rotate(45deg); transition: transform .2s; }
+  .more[open] summary::after { transform: rotate(225deg); }
+  .desc { font-size: 0.9375rem; color: var(--sub); line-height: 1.55; margin-top: 14px; max-width: 640px; }
+  .desc p + p { margin-top: 12px; }
+  .desc h4 { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin: 18px 0 8px; }
+  .desc h4:first-child { margin-top: 0; }
+  .desc b { font-weight: 600; color: var(--ink); }
+  .rule { border: 0; margin: 36px 0 0; }
+
+  .panel { background: var(--card); border-radius: 18px; padding: 26px; }
+  .seg { display: inline-flex; background: var(--soft); border-radius: 9px; padding: 2px; margin-bottom: 22px; }
+  .seg button { border: 0; background: transparent; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); padding: 5px 20px; border-radius: 7px; cursor: pointer; }
+  .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04); font-weight: 600; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  label.lbl { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--sub); margin: 0 0 6px 2px; }
+  select, textarea { width: 100%; font: inherit; font-size: 0.9375rem; color: var(--ink); background: #fff; border: 1px solid var(--hair); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+  select { padding: 11px 36px 11px 14px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--faint) 50%), linear-gradient(135deg, var(--faint) 50%, transparent 50%); background-position: calc(100% - 19px) 52%, calc(100% - 14px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+  textarea { padding: 14px 16px; min-height: 170px; line-height: 1.6; resize: vertical; }
+  select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0,113,227,0.15); }
+  .actions { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { border: 0; font: inherit; font-size: 1.0625rem; font-weight: 400; background: var(--blue); color: #fff; padding: 11px 24px; border-radius: 980px; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: #0077ed; }
+  .btn:disabled { opacity: .5; cursor: progress; }
+  .hint { font-size: 0.8125rem; color: var(--faint); }
+
+  #results { margin-top: 20px; }
+  .report { background: var(--card); border-radius: 18px; overflow: hidden; }
+  .summary { display: grid; grid-template-columns: 1fr 1fr; }
+  .stat { padding: 24px 26px; }
+  .stat + .stat { border-left: 1px solid var(--soft); }
+  .stat .cap { font-size: 0.8125rem; font-weight: 500; color: var(--faint); margin-bottom: 8px; }
+  .verdict { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .sev-high { color: var(--red); } .sev-medium { color: var(--ink); } .sev-low { color: var(--ink); }
+  .count { font-size: 0.9375rem; color: var(--sub); margin-top: 4px; }
+  .prob { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .prob small { font-size: 0.9375rem; font-weight: 400; color: var(--sub); margin-left: 6px; letter-spacing: -0.01em; }
+  .track { height: 4px; background: var(--soft); border-radius: 2px; margin: 14px 0 8px; position: relative; }
+  .fill { height: 100%; border-radius: 2px; background: var(--blue); transition: width .4s ease; }
+  .note { font-size: 0.8125rem; color: var(--faint); line-height: 1.4; }
+  .detected { font-size: 0.8125rem; color: var(--faint); padding: 12px 26px; border-top: 1px solid var(--soft); }
+  .issues-h { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; padding: 26px 26px 6px; border-top: 1px solid var(--soft); }
+  .issue { padding: 16px 26px 18px; margin: 0 0 0 0; }
+  .issue + .issue { border-top: 1px solid var(--soft); margin-left: 26px; padding-left: 0; }
+  .badge { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
+  .badge.sev-high { color: var(--red); } .badge.sev-medium { color: var(--ink); } .badge.sev-low { color: var(--faint); }
+  .iname { display: block; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.015em; color: var(--ink); }
+  .match { font-family: var(--mono); font-size: 0.8125rem; color: var(--sub); background: var(--bg); border-radius: 8px; padding: 6px 10px; display: inline-block; margin: 10px 0 2px; word-break: break-word; }
+  .imsg { font-size: 0.9375rem; color: var(--sub); margin-top: 6px; line-height: 1.5; }
+  .ok { font-size: 0.9375rem; color: var(--sub); padding: 18px 26px 22px; border-top: 1px solid var(--soft); }
+  .disc { font-size: 0.8125rem; color: var(--faint); margin: 14px 4px 0; }
+  footer { max-width: 800px; margin: 0 auto; padding: 0 22px 44px; font-size: 0.8125rem; color: var(--faint); line-height: 1.5; }
+  footer .fb { font-size: 0.9375rem; color: var(--sub); margin-bottom: 14px; }
+  .report-fb { font-size: 0.8125rem; margin: 6px 4px 0; }
+  @media (max-width: 640px) {
+    .hero { padding: 48px 0 22px; }
+    .point p { font-size: 0.84375rem; line-height: 1.45; text-wrap: balance; }
+    h1 { margin-bottom: 18px; }
+    .lede { font-size: 1.0625rem; line-height: 1.45; text-wrap: balance; max-width: 340px; }
+    .showcase { margin: 0 0 32px; }
+    .points { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; padding-top: 22px; }
+    .sample { padding: 18px; border-radius: 16px; }
+    .stats { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+    .cols { grid-template-columns: 1fr; gap: 18px; }
+    .below { margin-top: 32px; }
+    .panel { padding: 18px; border-radius: 16px; }
+    .report { border-radius: 16px; }
+    .row, .summary { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: 0; border-top: 1px solid var(--soft); }
+    .stat, .detected, .issues-h, .issue, .ok { padding-left: 18px; padding-right: 18px; }
+    .issue + .issue { margin-left: 18px; padding-left: 0; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">&larr; Kaili Xu</a></div>
+<main>
+  <header class="hero">
+  <h1>Arbitration Clause Checker</h1>
+  <p class="lede">Reviews English and Chinese arbitration clauses and explains every finding.</p>
+  </header>
+
+  <div class="showcase">
+  <div class="points">
+    <div class="point"><h3>Checks the clause you have</h3><p>Most clause tools help you write a new clause. This one reviews a clause that already exists, including one the other side drafted.</p></div>
+    <div class="point"><h3>Names its sources</h3><p>When a problem depends on a specific rule or court case, the result names it, so you can look it up yourself.</p></div>
+    <div class="point"><h3>Treats Chinese law separately</h3><p>Wording that courts in many countries accept, such as &ldquo;arbitration or litigation,&rdquo; can make a clause invalid in China.</p></div>
+  </div>
+
+  <figure class="sample">
+    <figcaption>Example finding</figcaption>
+    <blockquote>&hellip;finally resolved by arbitration before the <mark>Singapore International Arbitration Centre</mark> in accordance with the <mark>Rules of Arbitration of the International Chamber of Commerce</mark>.</blockquote>
+    <div class="finding">
+      <span class="f-sev">Critical</span>
+      <span class="f-title">Named institution and cited rules conflict</span>
+      <span class="f-src">ICC Rules art. 1(2) &middot; <i>Insigma v Alstom</i> (Singapore Court of Appeal, 2009)</span>
+    </div>
+    <button type="button" class="link" id="try-sample">Run this example &rsaquo;</button>
+  </figure>
+
+  <dl class="stats">
+    <div><dt>19</dt><dd>English checks</dd></div>
+    <div><dt>10</dt><dd>Chinese checks</dd></div>
+    <div><dt>51</dt><dd>held-out test clauses</dd></div>
+    <div><dt>0</dt><dd>clauses uploaded</dd></div>
+  </dl>
+
+  </div>
+
+  <section class="panel">
+    <div class="seg" role="tablist">
+      <button id="tab-en" class="on" type="button">English</button>
+      <button id="tab-cn" type="button">中文</button>
+    </div>
+    <div class="row">
+      <div><label class="lbl" id="good-lbl" for="good">Well-drafted examples</label><select id="good"></select></div>
+      <div><label class="lbl" id="bad-lbl" for="bad">Defective examples</label><select id="bad"></select></div>
+    </div>
+    <textarea id="clause" placeholder="Paste or type an arbitration clause here..."></textarea>
+    <div class="actions">
+      <button class="btn" id="go" type="button">Check clause</button>
+    </div>
+  </section>
+
+  <div id="results" aria-live="polite"></div>
+
+  <div class="below">
+  <details class="more">
+    <summary>What it checks</summary>
+    <div class="cols">
+      <div><h4>International practice</h4><ul>
+        <li>Optional &ldquo;may&rdquo; wording and agreements to agree</li>
+        <li>Arbitration and litigation both open; court carve-outs</li>
+        <li>Misnamed institutions; institution and rules that do not match</li>
+        <li>Domestic AAA or JAMS rules in a cross-border contract</li>
+        <li>Unilateral option clauses; multi-tier clauses with no trigger</li>
+        <li>Even-numbered tribunals; one party appointing the tribunal</li>
+        <li>Appeals on the merits, conditional finality, unanimity, short deadlines</li>
+        <li>Mainland China seat with rules but no institution (<i>Zueblin</i>)</li>
+      </ul></div>
+      <div><h4>PRC law</h4><ul>
+        <li>或裁或诉 (2006 Interpretation art. 7)</li>
+        <li>Rules without an institution (art. 4)</li>
+        <li>Two or more institutions (art. 5); &ldquo;违约方所在地&rdquo; (art. 6)</li>
+        <li>Name errors, judged by whether the institution is identifiable (art. 3)</li>
+        <li>Institution left to later agreement (Arbitration Law arts. 16, 18)</li>
+        <li>Appeals or approvals that break 一裁终局 (arts. 9, 57)</li>
+        <li>Missing seat, read with the new Arbitration Law art. 81 (2026)</li>
+      </ul></div>
+    </div>
+  </details>
+
+  <details class="more">
+    <summary>How accurate is it</summary>
+    <div class="desc">
+      <p>Labels follow one written test: a clause is defective if the problem could invalidate it or realistically start a jurisdictional fight. Gaps the chosen institution&rsquo;s rules fill, such as the seat or the language, are reported as advisory notes, so institutions&rsquo; own model clauses come out low risk.</p>
+      <p>On 51 clauses written and labelled before the rules saw them (published model clauses and fact patterns from reported cases), the first blind run scored 80% in English and 81% in Chinese. The gaps it exposed have since been fixed. A word-pattern model trained on 360 labelled clauses gives a second signal; the rule engine gives the verdict.</p>
+      <p>A portfolio project, not legal advice.</p>
+    </div>
+  </details>
+
+  <details class="more">
+    <summary>Why I built it</summary>
+    <div class="desc">
+      <p>Most jurisdictional challenges in international arbitration don&rsquo;t stem from complex legal disputes; they trace back to flawed drafting. An inverted typo in an institution&rsquo;s name, ambiguous &ldquo;may&rdquo; vs. &ldquo;shall&rdquo; language, or a single &ldquo;or&rdquo; can tie up a cross-border transaction in years of jurisdictional fights.</p>
+    <p>This tool systematizes the pattern recognition required to catch these flaws before execution. It deploys two separate rule engines: one mapped to major international institutional rules (ICC, AAA, LCIA, SIAC) and the other to PRC Arbitration Law and the 2006 Supreme People&rsquo;s Court Judicial Interpretation. A bilingual machine-learning classifier gives an independent second opinion.</p>
+    <p>Keeping these logic streams isolated is a deliberate choice. A &ldquo;hybrid&rdquo; clause permitting both arbitration and litigation is treated as an ambiguous, often salvageable defect under many common-law frameworks. Under Article 7 of the PRC Judicial Interpretation, it is strictly invalid. Conflating the two produces false confidence, not coverage.</p>
+    </div>
+  </details>
+
+  <details class="more" id="terms">
+    <summary>Terms &amp; privacy</summary>
+    <div class="desc">
+      <h4>Terms of use</h4>
+      <p><b>Not legal advice.</b> This checker is an educational and portfolio project. Its results are general information about common drafting problems, not legal advice, and using it does not create a lawyer-client relationship. Have a qualified lawyer review a clause before you rely on it.</p>
+      <p><b>No guarantee.</b> The rules and the model can miss a problem or flag a clause that is fine. The tool is provided &ldquo;as is,&rdquo; without warranties of any kind. To the extent the law allows, I am not liable for any loss arising from its use.</p>
+      <p><b>Fair use.</b> Please don&rsquo;t present the results to others as professional legal advice, or use the site in a way that disrupts it.</p>
+      <p><b>Code.</b> The source code is on GitHub under the MIT License, so anyone can check the method or reuse it with attribution.</p>
+      <h4>Privacy</h4>
+      <p><b>Your clause.</b> The clause you type is analysed in your browser. It is never sent to a server or stored.</p>
+      <p><b>Visit statistics.</b> The site uses GoatCounter to count visits: pages viewed, referring site and general technical details such as browser and screen size. For each check, only the language and the overall risk level are counted. GoatCounter does not use cookies or keep personal data.</p>
+      <p><b>Emails.</b> If you send feedback, I use your message only to reply and to improve the checker, and I don&rsquo;t share it.</p>
+      <p>Questions: <a href="mailto:kailixu1122@gmail.com">kailixu1122@gmail.com</a>. Last updated December 2026.</p>
+    </div>
+  </details>
+
+  </div>
+
+</main>
+<footer>
+  <p class="fb">Tried it on a real clause? <a id="fb-link" href="mailto:kailixu1122@gmail.com?subject=Arbitration%20Clause%20Checker%20feedback">Tell me what it got right or missed</a>.</p>
+  <p>Built by <a href="../">Kaili Xu</a> · Source on <a href="https://github.com/kellyxu1122/arbitration-clause-checker" target="_blank" rel="noopener">GitHub</a> · The clause you type stays in your browser. The page counts anonymous visits (no cookies, no personal data). <a href="#terms" id="terms-link">Terms &amp; privacy</a></p>
+</footer>
+
+<script type="module">
+import { analyzeClause } from './detector_en.js';
+import { analyzeClauseCn } from './detector_cn.js';
+import { Classifier, tokenizeBilingual, containsChinese } from './classifier.js';
+import { SAMPLES } from './samples.js';
+
+// Anonymous usage counts with GoatCounter (no cookies, no personal data).
+// Set this to your GoatCounter code, e.g. 'kailixu' for kailixu.goatcounter.com.
+// Only the language and the overall risk level of each check are counted;
+// the clause text is never sent anywhere.
+const GOATCOUNTER_CODE = 'kellyxu';
+if (GOATCOUNTER_CODE) {
+  const sc = document.createElement('script');
+  sc.async = true;
+  sc.src = 'https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.append(sc);
+}
+const track = (path, title) => {
+  try { window.goatcounter?.count?.({ path, title, event: true }); } catch (e) { /* counting is optional */ }
+};
+
+const $ = (id) => document.getElementById(id);
+const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const UI = {
+  en: { good: SAMPLES.EN_GOOD, bad: SAMPLES.EN_BAD, none: '— or paste your own clause below —',
+        goodLbl: 'Well-drafted examples', badLbl: 'Defective examples',
+        ph: 'Paste or type an arbitration clause here...', btn: 'Check clause' },
+  cn: { good: SAMPLES.CN_GOOD, bad: SAMPLES.CN_BAD, none: '— 或在下方自行输入条款 —',
+        goodLbl: '有效仲裁条款示例', badLbl: '无效仲裁条款示例',
+        ph: '在此粘贴或输入仲裁条款...', btn: '分析条款' },
+};
+let lang = 'en';
+
+// Model and Chinese word segmenter are loaded lazily.
+let clfPromise = null;
+let nTrain = 360;
+const getClassifier = () => (clfPromise ||= fetch('./model.json').then((r) => r.json()).then((m) => { nTrain = m.n_train || nTrain; return new Classifier(m); }));
+let jiebaPromise = null;
+const getJieba = () => (jiebaPromise ||= import('./jieba_rs_wasm.js').then(async (mod) => { await mod.default(); return mod.cut; }));
+
+function fillSelect(sel, dict, none) {
+  sel.innerHTML = '';
+  sel.append(new Option(none, ''));
+  for (const k of Object.keys(dict)) sel.append(new Option(k, k));
+}
+
+function setLang(l) {
+  lang = l;
+  const u = UI[l];
+  $('tab-en').classList.toggle('on', l === 'en');
+  $('tab-cn').classList.toggle('on', l === 'cn');
+  $('good-lbl').textContent = u.goodLbl;
+  $('bad-lbl').textContent = u.badLbl;
+  fillSelect($('good'), u.good, u.none);
+  fillSelect($('bad'), u.bad, u.none);
+  $('clause').placeholder = u.ph;
+  $('go').textContent = u.btn;
+  if (l === 'cn') getJieba();
+}
+
+$('tab-en').onclick = () => setLang('en');
+$('tab-cn').onclick = () => setLang('cn');
+$('good').onchange = (e) => { if (e.target.value) { $('bad').value = ''; $('clause').value = UI[lang].good[e.target.value]; } };
+$('bad').onchange = (e) => { if (e.target.value) { $('good').value = ''; $('clause').value = UI[lang].bad[e.target.value]; } };
+$('clause').oninput = () => { $('good').value = ''; $('bad').value = ''; };
+$('go').onclick = run;
+$('terms-link').onclick = () => { $('terms').open = true; };
+$('try-sample').onclick = () => {
+  track('example-run', 'Example finding run');
+  setLang('en');
+  $('good').value = ''; $('bad').value = '';
+  $('clause').value = 'Any and all such disputes shall be finally resolved by arbitration before the Singapore International Arbitration Centre in accordance with the Rules of Arbitration of the International Chamber of Commerce then in effect.';
+  $('clause').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  run();
+};
+
+async function run() {
+  const text = $('clause').value;
+  if (!text.trim()) {
+    $('results').innerHTML = '<div class="disc">Please enter a clause. / 请输入仲裁条款。</div>';
+    return;
+  }
+  const isCn = containsChinese(text);
+  const btn = $('go');
+  btn.disabled = true;
+  const label = btn.textContent;
+  if (isCn && !jiebaPromise) btn.textContent = '正在加载中文分词…';
+  try {
+    const [clf, cut] = await Promise.all([getClassifier(), isCn ? getJieba() : null]);
+    const result = isCn ? analyzeClauseCn(text) : analyzeClause(text);
+    render(text, isCn, result, clf.predictProba(tokenizeBilingual(text, cut)));
+    const sev = { 'High risk': 'high', 'Moderate risk': 'moderate', 'Low risk': 'low', '高风险': 'high', '中等风险': 'moderate', '低风险': 'low' }[result.level];
+    track(`check-${isCn ? 'cn' : 'en'}-${sev}`, `Clause checked (${isCn ? 'Chinese' : 'English'}, ${sev} risk)`);
+  } catch (err) {
+    $('results').innerHTML = '<div class="disc">Something went wrong loading the checker. Please refresh and try again.</div>';
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+// Prefills the feedback email with the verdict only. The clause is left out
+// on purpose; people paste it in themselves if they are comfortable sharing it.
+function feedbackHref(isCn, result) {
+  const lines = [
+    `Language: ${isCn ? 'Chinese' : 'English'}`,
+    `Result: ${result.level}`,
+    `Findings: ${result.flags.map((f) => f.category).join('; ') || 'none'}`,
+    '',
+    'What looks wrong or missing:',
+    '',
+    '',
+    '(Optional) Paste the clause here if you are comfortable sharing it:',
+  ];
+  return 'mailto:kailixu1122@gmail.com?subject=' + encodeURIComponent('Clause Checker: result feedback') +
+    '&body=' + encodeURIComponent(lines.join('\n'));
+}
+
+function render(text, isCn, result, prob) {
+  const n = result.flags.length;
+  const sevOf = { 'High risk': 'high', 'Moderate risk': 'medium', 'Low risk': 'low', '高风险': 'high', '中等风险': 'medium', '低风险': 'low' }[result.level];
+  const adviceOnly = n > 0 && result.flags.every((f) => f.severity === 'low');
+  const count = isCn
+    ? (!n ? '未发现问题' : adviceOnly ? `无实质缺陷 · ${n} 项改进建议` : `检测到 ${n} 项问题`)
+    : (!n ? 'No issues found' : adviceOnly ? `No defects · ${n} advisory note${n !== 1 ? 's' : ''}` : `${n} issue${n !== 1 ? 's' : ''} detected`);
+  const pct = Math.round(prob * 100);
+  const plabel = isCn ? `${pct}%<small>与瑕疵条款的相似度</small>` : `${pct}%<small>similar to defective clauses</small>`;
+  const pnote = isCn
+    ? `词频模型，基于${nTrain}条标注条款训练，作为辅助参考；结论以规则引擎为准`
+    : `Word-pattern model trained on ${nTrain} labeled clauses. A second signal; the rule engine gives the verdict.`;
+
+  const badges = isCn ? { high: '严重缺陷', medium: '注意事项', low: '建议改进' } : { high: 'Critical', medium: 'Warning', low: 'Advisory' };
+  const order = { high: 0, medium: 1, low: 2 };
+  const issues = [...result.flags].sort((a, b) => order[a.severity] - order[b.severity]).map((f) => `
+    <div class="issue ${f.severity}">
+      <span class="badge sev-${f.severity}">${badges[f.severity]}</span>
+      <span class="iname">${escapeHtml(f.category)}</span>
+      ${f.matched_text ? `<div class="match">&ldquo;${escapeHtml(f.matched_text)}&rdquo;</div>` : ''}
+      <div class="imsg">${escapeHtml(f.message)}</div>
+    </div>`).join('');
+
+  $('results').innerHTML = `
+    <div class="report">
+      <div class="summary">
+        <div class="stat"><div class="cap">Rule engine · 规则引擎</div>
+          <div class="verdict sev-${sevOf}">${result.level}</div><div class="count">${count}</div></div>
+        <div class="stat"><div class="cap">ML classifier · 机器学习分类器</div>
+          <div class="prob">${plabel}</div>
+          <div class="track"><div class="fill" style="width:${(prob * 100).toFixed(1)}%"></div></div>
+          <div class="note">${pnote}</div></div>
+      </div>
+      <div class="detected">Detected language: ${isCn ? 'Chinese · 中文' : 'English · 英文'}</div>
+      ${n === 0
+        ? `<div class="ok">${isCn ? '未检测到常见条款瑕疵。本工具仅检测已知结构性问题，不构成法律意见。' : 'No common drafting defects detected. This tool checks for known structural patterns only and does not constitute legal advice.'}</div>`
+        : `<div class="issues-h">${adviceOnly ? (isCn ? `${n} 项改进建议` : `${n} advisory note${n !== 1 ? 's' : ''}`) : (isCn ? `检测到 ${n} 项问题，按严重程度排列` : `${n} issue${n !== 1 ? 's' : ''} found, ordered by severity`)}</div>${issues}`}
+    </div>
+    <div class="disc">${isCn ? '学术与作品集项目，不构成法律意见，不能替代专业律师审查。' : 'Academic / portfolio project · not a substitute for legal advice.'}</div>
+    <div class="report-fb"><a href="${feedbackHref(isCn, result)}">${isCn ? '结果不对或有遗漏？告诉我' : 'Result look wrong or incomplete? Tell me'}</a></div>`;
+  if (window.innerWidth < 640) $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+setLang('en');
+getClassifier();
+</script>
+</body>
+</html>
