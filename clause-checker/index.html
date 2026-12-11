@@ -19,19 +19,44 @@
   :lang(zh-CN) { font-family: var(--font-sc); }
   a { color: var(--blue-ink); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .topbar { max-width: 800px; margin: 0 auto; padding: 20px 22px 0; font-size: 0.88rem; }
-  main { max-width: 800px; margin: 0 auto; padding: 0 22px 88px; }
-  .hero { padding: 72px 0 48px; }
+  .topbar { max-width: 1160px; margin: 0 auto; padding: 20px 22px 0; font-size: 0.88rem; }
+  main { max-width: 1160px; margin: 0 auto; padding: 0 22px 88px; }
+  .hero { padding: 56px 0 40px; }
   h1 { font-size: min(3.625rem, calc((100vw - 44px) / 12.8)); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; margin: 0 0 28px; }
   .lede { font-size: 1.375rem; line-height: 1.38; font-weight: 400; letter-spacing: -0.02em; color: var(--sub); }
   @media (min-width: 900px) { .lede { white-space: nowrap; } }
   .lede + .panel { margin-top: 64px; }
   .below { margin-top: 40px; }
-  .showcase { margin: 0 0 40px; }
-  .showcase .stats { margin-bottom: 0; }
   .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0 0 32px; padding-top: 28px; border-top: 1px solid var(--hair); }
   .point h3 { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
   .point p { font-size: 0.875rem; color: var(--sub); line-height: 1.45; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: stretch; }
+  .top > .panel { display: flex; flex-direction: column; }
+  .top > .panel .seg { align-self: flex-start; }
+  .top > .panel textarea { flex: 1; }
+  .checks-card { background: var(--card); border-radius: 18px; padding: 22px 22px 18px; display: flex; flex-direction: column; }
+  .checks-card h2 { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; }
+  .cc-sub { font-size: 0.8125rem; color: var(--faint); margin-top: 4px; line-height: 1.4; }
+  .cc dl { margin-top: 6px; }
+  .cc dt { font-size: 0.9375rem; font-weight: 600; margin-top: 10px; }
+  .cc dt span { font-weight: 400; font-size: 0.75rem; color: var(--faint); margin-left: 4px; }
+  .cc dd { font-size: 0.8125rem; color: var(--sub); line-height: 1.4; margin-top: 1px; }
+  .cc-src { font-size: 0.75rem; color: var(--sub); margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--soft); line-height: 1.45; }
+  .cc-limit { font-size: 0.75rem; color: var(--faint); margin-top: auto; padding-top: 10px; line-height: 1.45; }
+  #results:not(:empty) { margin-top: 20px; }
+  .top ~ .points { margin-top: 48px; }
+  .points + .sample { margin-top: 0; }
+  .sample + .below { margin-top: 40px; }
+  .desc.wide { max-width: none; }
+  .plainlist { list-style: none; margin-top: 10px; }
+  .plainlist li { font-size: 0.9375rem; color: var(--sub); line-height: 1.5; }
+  .plainlist li + li { margin-top: 8px; }
+  .scope { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .areas dt { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin-top: 14px; }
+  .areas dt span { font-weight: 400; color: var(--faint); margin-left: 4px; font-size: 0.8125rem; }
+  .areas dd { font-size: 0.875rem; color: var(--sub); line-height: 1.5; margin-top: 2px; }
+  .areas-intro { font-size: 0.8125rem !important; }
+  .limits { margin-top: 22px !important; padding-top: 16px; border-top: 1px solid var(--soft); font-size: 0.8125rem !important; }
   .sample { margin: 0; background: var(--card); border-radius: 18px; padding: 22px 24px; }
   .sample figcaption { font-size: 0.8125rem; font-weight: 500; color: var(--faint); margin-bottom: 10px; }
   .sample blockquote { font-size: 0.9375rem; color: var(--sub); line-height: 1.55; }
@@ -42,22 +67,15 @@
   .f-src { font-size: 0.875rem; color: var(--sub); }
   .link { margin-top: 12px; border: 0; background: none; font: inherit; font-size: 0.9375rem; color: var(--blue-ink); cursor: pointer; padding: 0; }
   .link:hover { text-decoration: underline; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 32px 0 0; }
-  .stats dt { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
-  .stats dd { font-size: 0.8125rem; color: var(--sub); }
   .more { border-top: 1px solid var(--hair); padding: 14px 0; margin: 0; }
   .more:first-of-type { margin-top: 26px; }
   .more:last-of-type { border-bottom: 1px solid var(--hair); }
   .more summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 14px; }
-  .cols h4 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 6px; }
-  .cols ul { list-style: none; }
-  .cols li { font-size: 0.875rem; color: var(--sub); line-height: 1.45; padding: 5px 0; border-bottom: 1px solid var(--soft); }
   .more summary::-webkit-details-marker { display: none; }
   .more summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 4px; border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint); transform: rotate(45deg); transition: transform .2s; }
   .more[open] summary::after { transform: rotate(225deg); }
   .desc { font-size: 0.9375rem; color: var(--sub); line-height: 1.55; margin-top: 14px; max-width: 640px; }
-  .desc p + p { margin-top: 12px; }
+  .desc p + p, .desc ul + p { margin-top: 12px; }
   .desc h4 { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin: 18px 0 8px; }
   .desc h4:first-child { margin-top: 0; }
   .desc b { font-weight: 600; color: var(--ink); }
@@ -74,11 +92,10 @@
   textarea { padding: 14px 16px; min-height: 170px; line-height: 1.6; resize: vertical; }
   select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0,113,227,0.15); }
   .actions { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
-  .btn { border: 0; font: inherit; font-size: 1.0625rem; font-weight: 400; background: var(--blue); color: #fff; padding: 11px 24px; border-radius: 980px; cursor: pointer; transition: background .15s; }
-  .btn:hover { background: #0077ed; }
+  .btn { border: 0; font: inherit; font-size: 1.0625rem; font-weight: 400; background: var(--ink); color: #fff; padding: 11px 26px; border-radius: 980px; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: #3a3a3c; }
   .btn:disabled { opacity: .5; cursor: progress; }
 
-  #results { margin-top: 20px; }
   .report { background: var(--card); border-radius: 18px; overflow: hidden; }
   :root { --green: #1f7a35; --green-bg: #eaf7ee; --amber: #8a6100; --amber-bg: #fff6dc; --red-bg: #fff0f1; --amber-bar: #e0b400; --green-bar: #34a853; }
   .verdict-box { padding: 26px 26px 22px; }
@@ -110,19 +127,20 @@
   .tech summary::-webkit-details-marker { display: none; }
   .tech p { margin-top: 6px; line-height: 1.45; }
   .disc { font-size: 0.6875rem; color: var(--faint); margin: 10px 4px 0; }
-  footer { max-width: 800px; margin: 0 auto; padding: 0 22px 44px; font-size: 0.8125rem; color: var(--faint); line-height: 1.5; }
+  footer { max-width: 1160px; margin: 0 auto; padding: 0 22px 44px; font-size: 0.8125rem; color: var(--faint); line-height: 1.5; }
   footer .fb { font-size: 0.9375rem; color: var(--sub); margin-bottom: 14px; }
   .report-fb { font-size: 0.8125rem; margin: 6px 4px 0; }
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr; gap: 16px; }
+    .scope { grid-template-columns: 1fr; gap: 8px; }
+  }
   @media (max-width: 640px) {
     .hero { padding: 48px 0 22px; }
     .point p { font-size: 0.84375rem; line-height: 1.45; text-wrap: balance; }
     h1 { margin-bottom: 18px; }
     .lede { font-size: 1.0625rem; line-height: 1.45; text-wrap: balance; max-width: 340px; }
-    .showcase { margin: 0 0 32px; }
     .points { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; padding-top: 22px; }
     .sample { padding: 18px; border-radius: 16px; }
-    .stats { grid-template-columns: 1fr 1fr; row-gap: 18px; }
-    .cols { grid-template-columns: 1fr; gap: 18px; }
     .below { margin-top: 32px; }
     .panel { padding: 18px; border-radius: 16px; }
     .report { border-radius: 16px; }
@@ -141,33 +159,7 @@
   <p class="lede">Reviews English and Chinese arbitration clauses and explains every finding.</p>
   </header>
 
-  <div class="showcase">
-  <div class="points">
-    <div class="point"><h3>Checks the clause you have</h3><p>Most clause tools help you write a new clause. This one reviews a clause that already exists, including one the other side drafted.</p></div>
-    <div class="point"><h3>Names its sources</h3><p>When a problem depends on a specific rule or court case, the result names it, so you can look it up yourself.</p></div>
-    <div class="point"><h3>Treats Chinese law separately</h3><p>Wording that courts in many countries accept, such as &ldquo;arbitration or litigation,&rdquo; can make a clause invalid in China.</p></div>
-  </div>
-
-  <figure class="sample">
-    <figcaption>Example finding</figcaption>
-    <blockquote>&hellip;finally resolved by arbitration before the <mark>Singapore International Arbitration Centre</mark> in accordance with the <mark>Rules of Arbitration of the International Chamber of Commerce</mark>.</blockquote>
-    <div class="finding">
-      <span class="f-sev">Critical</span>
-      <span class="f-title">Named institution and cited rules conflict</span>
-      <span class="f-src">ICC Rules art. 1(2) &middot; <i>Insigma v Alstom</i> (Singapore Court of Appeal, 2009)</span>
-    </div>
-    <button type="button" class="link" id="try-sample">Run this example &rsaquo;</button>
-  </figure>
-
-  <dl class="stats">
-    <div><dt>19</dt><dd>English checks</dd></div>
-    <div><dt>10</dt><dd>Chinese checks</dd></div>
-    <div><dt>51</dt><dd>held-out test clauses</dd></div>
-    <div><dt>0</dt><dd>clauses uploaded</dd></div>
-  </dl>
-
-  </div>
-
+  <div class="top">
   <section class="panel">
     <div class="seg" role="tablist">
       <button id="tab-en" class="on" type="button">English</button>
@@ -183,39 +175,65 @@
     </div>
   </section>
 
+  <aside class="checks-card" aria-label="What it checks">
+    <h2>What it checks</h2>
+    <div class="cc" id="cc-en">
+      <p class="cc-sub">English clauses &middot; international practice</p>
+      <dl>
+        <dt>Agreement to arbitrate</dt><dd>Mandatory and exclusive, or optional and shared with the courts?</dd>
+        <dt>Institution and rules</dt><dd>One real institution, with rules that belong to it?</dd>
+        <dt>Key terms</dt><dd>Seat, scope, tribunal, language and governing law</dd>
+        <dt>Steps before arbitration</dt><dd>A clear point at which arbitration can start?</dd>
+        <dt>The award</dt><dd>Anything that could let it be set aside or resisted?</dd>
+      </dl>
+      <p class="cc-src">Sources: institutional rules, the New York Convention and reported cases.</p>
+    </div>
+    <div class="cc" id="cc-cn" hidden>
+      <p class="cc-sub">Chinese clauses &middot; PRC law, following the three required elements in Arbitration Law art. 27</p>
+      <dl>
+        <dt>Intent to arbitrate <span lang="zh-CN">请求仲裁的意思表示</span></dt><dd>Only arbitration, or litigation too?</dd>
+        <dt>Matters for arbitration <span lang="zh-CN">仲裁事项</span></dt><dd>Is the scope clear and wide enough?</dd>
+        <dt>Chosen institution <span lang="zh-CN">选定的仲裁机构</span></dt><dd>Can exactly one institution be identified?</dd>
+        <dt>Procedure and award</dt><dd>Anything that conflicts with the Arbitration Law?</dd>
+      </dl>
+      <p class="cc-src">Sources: PRC Arbitration Law (2025) and the Supreme People&rsquo;s Court&rsquo;s 2006 Interpretation.</p>
+    </div>
+    <p class="cc-limit">Not checked: whether the dispute can be arbitrated, signing authority, or the rest of the contract.</p>
+  </aside>
+  </div>
+
   <div id="results" aria-live="polite"></div>
+
+  <div class="points">
+    <div class="point"><h3>Checks the clause you have</h3><p>Most clause tools help you write a new clause. This one reviews a clause that already exists, including one the other side drafted.</p></div>
+    <div class="point"><h3>Names its sources</h3><p>When a problem depends on a specific rule or court case, the result names it, so you can look it up yourself.</p></div>
+    <div class="point"><h3>Treats Chinese law separately</h3><p>Wording that courts in many countries accept, such as &ldquo;arbitration or litigation,&rdquo; can make a clause invalid in China.</p></div>
+  </div>
+
+  <figure class="sample">
+    <figcaption>Example finding</figcaption>
+    <blockquote>&hellip;finally resolved by arbitration before the <mark>Singapore International Arbitration Centre</mark> in accordance with the <mark>Rules of Arbitration of the International Chamber of Commerce</mark>.</blockquote>
+    <div class="finding">
+      <span class="f-sev">Serious defect</span>
+      <span class="f-title">Named institution and cited rules conflict</span>
+      <span class="f-src">ICC Rules art. 1(2) &middot; <i>Insigma v Alstom</i> (Singapore Court of Appeal, 2009)</span>
+    </div>
+    <button type="button" class="link" id="try-sample">Run this example &rsaquo;</button>
+  </figure>
+
 
   <div class="below">
   <details class="more">
-    <summary>What it checks</summary>
-    <div class="cols">
-      <div><h4>International practice</h4><ul>
-        <li>Optional &ldquo;may&rdquo; wording and agreements to agree</li>
-        <li>Arbitration and litigation both open; court carve-outs</li>
-        <li>Misnamed institutions; institution and rules that do not match</li>
-        <li>Domestic AAA or JAMS rules in a cross-border contract</li>
-        <li>Unilateral option clauses; multi-tier clauses with no trigger</li>
-        <li>Even-numbered tribunals; one party appointing the tribunal</li>
-        <li>Appeals on the merits, conditional finality, unanimity, short deadlines</li>
-        <li>Mainland China seat with rules but no institution (<i>Zueblin</i>)</li>
-      </ul></div>
-      <div><h4>PRC law</h4><ul>
-        <li><span lang="zh-CN">或裁或诉</span> (2006 Interpretation art. 7)</li>
-        <li>Rules without an institution (art. 4)</li>
-        <li>Two or more institutions (art. 5); &ldquo;<span lang="zh-CN">违约方所在地</span>&rdquo; (art. 6)</li>
-        <li>Name errors, judged by whether the institution is identifiable (art. 3)</li>
-        <li>Institution left to later agreement (Arbitration Law arts. 27, 29)</li>
-        <li>Appeals or approvals that break <span lang="zh-CN">一裁终局</span> (Arbitration Law arts. 10, 70)</li>
-        <li>Missing seat (Arbitration Law art. 81)</li>
-      </ul></div>
-    </div>
-  </details>
-
-  <details class="more">
-    <summary>How accurate is it</summary>
+    <summary>How it was tested</summary>
     <div class="desc">
-      <p>The verdicts come from legal rules, not from data. Each check is written from a statute, institutional rule or reported case: for Chinese clauses, the PRC Arbitration Law (2025 revision) and the Supreme People&rsquo;s Court&rsquo;s 2006 Interpretation; for English clauses, institutional rules and reported decisions. The sources are listed under &ldquo;What it checks&rdquo; and shown with each finding.</p>
-      <p>Labelled clauses are used only to test the rules. On 51 clauses written and labelled before the rules saw them (published model clauses and fact patterns from reported cases), the first blind run scored 80% in English and 81% in Chinese, and the gaps it exposed have since been fixed. Gaps an institution&rsquo;s rules fill, such as the seat or the language, are reported as suggestions, so institutions&rsquo; own model clauses come out without defects.</p>
+      <p>The verdicts come from legal rules, not from data: each check is written from a statute, an institutional rule or a reported case.</p>
+      <p>To check the tool fairly, 51 clauses were written and labelled before the rules were run on them, and kept out of development:</p>
+      <ul class="plainlist">
+        <li><b>19 published model clauses</b> from major arbitral institutions in the United States, Europe, Asia and mainland China. These are sound clauses, so the tool should find no defects.</li>
+        <li><b>32 clauses built on problems seen in reported cases and practice.</b> Most are defective, and the tool should catch them; a few are unusual but valid, and it should not.</li>
+      </ul>
+      <p>Each test clause has a correct answer: sound or defective. The tool is right when its verdict matches. It currently gets <b>29 of 31</b> English test clauses and <b>20 of 20</b> Chinese ones right.</p>
+      <p>The two English misses need outside knowledge: a non-existent &ldquo;ICC of Zurich&rdquo; and arbitrator qualifications no one could meet. On the very first run, before the gaps it exposed were fixed, the scores were 80% and 81%.</p>
     </div>
   </details>
 
@@ -311,6 +329,8 @@ function setLang(l) {
   fillSelect($('bad'), u.bad, u.none);
   $('clause').placeholder = u.ph;
   $('go').textContent = u.btn;
+  $('cc-en').hidden = l === 'cn';
+  $('cc-cn').hidden = l !== 'cn';
   const tag = l === 'cn' ? 'zh-CN' : 'en';
   for (const id of ['clause', 'good', 'bad', 'good-lbl', 'bad-lbl', 'go']) $(id).lang = tag;
   if (l === 'cn') getJieba();
