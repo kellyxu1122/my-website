@@ -46,13 +46,12 @@
   .scope dd { font-size: 0.875rem; color: var(--sub); line-height: 1.45; margin-top: 1px; }
   .scope .src { font-size: 0.8125rem; color: var(--sub); margin-top: 14px; line-height: 1.45; }
   .note { font-size: 0.8125rem; color: var(--faint); line-height: 1.5; margin-top: 20px; }
-  .stats { width: 100%; max-width: 480px; border-collapse: collapse; margin: 18px 0 20px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .stats { width: 100%; max-width: 440px; border-collapse: collapse; margin: 18px 0 20px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
   .stats th, .stats td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--soft); }
   .stats thead th { font-size: 0.8125rem; font-weight: 500; color: var(--faint); border-bottom-color: var(--hair); }
   .stats td { color: var(--ink); }
   .stats td:first-child { color: var(--sub); padding-right: 16px; }
-  .stats th:not(:first-child), .stats td:not(:first-child) { text-align: right; width: 84px; }
-  .stats caption { caption-side: bottom; text-wrap: pretty; text-align: left; font-size: 0.8125rem; color: var(--faint); padding-top: 10px; line-height: 1.5; }
+  .stats th:not(:first-child), .stats td:not(:first-child) { text-align: right; width: 120px; }
   .desc { font-size: 0.9375rem; color: var(--sub); line-height: 1.55; margin-top: 14px; max-width: 640px; }
   .desc p + p, .desc ul + p { margin-top: 12px; }
   .desc b { font-weight: 600; color: var(--ink); }
@@ -196,14 +195,13 @@
       <p>Every check is written from a statute, an institutional rule or a reported case. The rules were then measured against a separate test set of 51 clauses that played no part in writing them: 19 published model clauses from institutions in the United States, Europe, Asia and mainland China, and 32 clauses based on defects found in reported cases.</p>
       <p>Before testing, each clause was labelled sound or defective under a written standard. A clause counts as defective only if a problem could invalidate it or start a real dispute over jurisdiction; gaps that institutional rules fill, such as a missing seat, do not count.</p>
       <table class="stats">
-        <thead><tr><th></th><th>English</th><th>Chinese</th></tr></thead>
+        <thead><tr><th></th><th>First run</th><th>After revision</th></tr></thead>
         <tbody>
-          <tr><td>Defective clauses caught</td><td>14 of 16</td><td>11 of 11</td></tr>
-          <tr><td>Sound clauses wrongly flagged</td><td>0 of 15</td><td>0 of 9</td></tr>
-          <tr><td>Correct on the first run</td><td>80%</td><td>81%</td></tr>
+          <tr><td>English</td><td>80%</td><td>94%</td></tr>
+          <tr><td>Chinese</td><td>81%</td><td>100%</td></tr>
         </tbody>
-        <caption>The first two rows reflect rules revised after the first run, so the first-run rate is the better guide to clauses the tool has not seen.</caption>
       </table>
+      <p>The first run is the fairer measure, because the rules had not seen these clauses before. The rules were then corrected using the mistakes from that run, and they now flag no sound clause as defective.</p>
       <p><b>Limits.</b> The test set is small, and it was written and labelled by the author rather than drawn from real contracts. The two English misses depend on knowledge outside the clause: that the named institution (&ldquo;ICC of Zurich&rdquo;) does not exist, and that no arbitrator could meet the required qualifications.</p>
     </div>
   </section>
