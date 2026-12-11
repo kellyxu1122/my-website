@@ -6,28 +6,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelly Xu - Portfolio</title>
+    <title>Kaili Xu - Portfolio</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary-color: #1B3B6F;
-            --secondary-color: #2E5A9A;
-            --accent-color: #4A7BC8;
-            --text-color: #1A2B4D;
-            --light-bg: #F0F4F8;
+            --primary-color: #2C4A5E;
+            --secondary-color: #4E6E80;
+            --accent-color: #A8794A;
+            --text-color: #26343E;
+            --light-bg: #F4F0E8;
             --white: #ffffff;
             --shadow: 0 8px 25px rgba(27,59,111,0.15);
-            --gradient: linear-gradient(135deg, #0D1B3C 0%, #1B3B6F 35%, #2E5A9A 70%, #4A7BC8 100%);
-            --light-blue: #E8F2FF;
-            --medium-blue: #C1D7F0;
+            --gradient: #2C4A5E;
+            --light-blue: #EEE7D8;
+            --medium-blue: #DCCFB4;
         }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text-color); overflow-x: hidden; background: var(--light-bg); }
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         .desktop-text { display: inline; } .mobile-text { display: none; }
-        header { background: var(--primary-color); color: white; padding: 60px 0; text-align: center; position: relative; overflow: hidden; min-height: 50vh; display: flex; align-items: center; justify-content: center; }
-        .header-content h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.8rem; margin-bottom: 18px; font-weight: 600; letter-spacing: 1px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-        .header-content p { font-size: 1.3rem; margin-bottom: 25px; opacity: 0.95; font-weight: 500; }
-        .header-subtitle { font-size: 0.95rem; margin-top: 12px; opacity: 0.8; font-weight: 300; line-height: 1.5; white-space: nowrap; }
+        header { position: relative; min-height: 78vh; display: flex; align-items: center; color: white; background: url('images/hero-bg.webp') center 35% / cover no-repeat; }
+        header::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,38,56,0.72) 0%, rgba(20,38,56,0.35) 45%, rgba(20,38,56,0) 70%); }
+        .hero-grid { position: relative; z-index: 1; width: 100%; }
+        .hero-text { max-width: 560px; }
+        .hero-text h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 3.2rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 14px; text-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+        .hero-text h1::after { content: ''; display: block; width: 64px; height: 3px; background: #E2B07A; margin-top: 14px; border-radius: 2px; }
+        .hero-tagline { font-size: 1.25rem; margin-bottom: 28px; line-height: 1.5; text-shadow: 0 1px 8px rgba(0,0,0,0.3); }
+        .hero-actions { display: flex; gap: 12px; max-width: 320px; }
+        header .btn-primary { background: white; color: var(--primary-color); }
+        header .btn-secondary { color: white; border-color: white; }
+        header .btn-secondary:hover { background: white; color: var(--primary-color); }
         nav { background: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; }
         .nav-content { display: flex; justify-content: center; padding: 15px 0; }
         .nav-links { display: flex; list-style: none; gap: 40px; }
@@ -36,7 +43,7 @@
         section { padding: 50px 0; background: var(--light-bg); }
         #projects { padding-top: 20px; }
         .section-title { text-align: center; font-size: 2.0rem; margin-bottom: 40px; color: var(--primary-color); position: relative; }
-        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--gradient); border-radius: 2px; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--accent-color); border-radius: 2px; }
         .about::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 200px; background: linear-gradient(180deg, rgba(27,59,111,0.05) 0%, transparent 100%); }
         .about-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
         .about-text { font-size: 0.95rem; line-height: 1.5; text-align: justify; margin-bottom: 40px; background: white; padding: 40px; border-radius: 20px; box-shadow: var(--shadow); }
@@ -45,8 +52,8 @@
         .career-timeline { margin: 40px 0 0 0; position: relative; background: white; border-radius: 20px; padding: 35px 30px 30px 30px; box-shadow: var(--shadow); }
         .timeline-subtitle { text-align: center; font-size: 1.3rem; color: var(--primary-color); margin-bottom: 30px; font-weight: 600; }
         .horizontal-timeline { position: relative; padding: 40px 0 25px 0; }
-        .timeline-line { position: absolute; top: calc(50% - 5px); left: 2%; right: 2%; height: 4px; background: linear-gradient(90deg, rgba(46,90,154,0.3) 0%, rgba(74,123,200,0.4) 50%, rgba(46,90,154,0.3) 100%); border-radius: 2px; z-index: 2; }
-        .timeline-line::after { content: ''; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 12px solid rgba(46,90,154,0.3); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+        .timeline-line { position: absolute; top: calc(50% - 5px); left: 2%; right: 2%; height: 4px; background: linear-gradient(90deg, rgba(184,135,60,0.45) 0%, rgba(184,135,60,0.6) 50%, rgba(184,135,60,0.45) 100%); border-radius: 2px; z-index: 2; }
+        .timeline-line::after { content: ''; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 12px solid rgba(184,135,60,0.45); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
 
         /* ===== TRAIN: distance calculated dynamically by JS ===== */
         .horizontal-timeline::after {
@@ -69,6 +76,8 @@
         .timeline-items { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 4; padding: 0 2%; gap: 6px; }
         .timeline-point { display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 0; }
         .timeline-dot-horizontal { width: 40px; height: 40px; background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%); border-radius: 50%; box-shadow: 0 4px 12px rgba(27,59,111,0.3), inset 0 2px 4px rgba(255,255,255,0.2); position: relative; z-index: 5; margin-bottom: 15px; border: 3px solid white; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; transition: all 0.3s ease; transform: translateY(-4px); flex-shrink: 0; }
+        .timeline-dot-horizontal { width: 18px; height: 18px; background: var(--accent-color); border: 3px solid white; transform: translateY(6px); margin-bottom: 22px; }
+        .horizontal-timeline::after { display: none; }
         .timeline-dot-horizontal:hover { transform: scale(1.1) translateY(-4px); box-shadow: 0 6px 20px rgba(27,59,111,0.4); }
 
         /* "Present" dot pulsing glow */
@@ -85,6 +94,8 @@
         .timeline-info:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(27,59,111,0.12); background: white; }
         .timeline-date { color: var(--secondary-color); font-weight: 600; font-size: 0.76rem; margin-bottom: 5px; line-height: 1.35; white-space: nowrap; }
         .timeline-role { font-size: 0.88rem; font-weight: 600; color: var(--primary-color); line-height: 1.25; }
+        .timeline-org { font-size: 0.75rem; color: #6B7A85; margin-top: 4px; line-height: 1.3; }
+        .timeline-dot-horizontal.timeline-dot-upcoming { background: white; border: 3px solid var(--accent-color); box-shadow: none; }
         .timeline-note { font-size: 0.68rem; opacity: 0.7; color: var(--text-color); font-weight: 400; }
 
         /* "Now" badge */
@@ -135,8 +146,8 @@
         .btn-primary:hover { background: var(--primary-color); transform: translateY(-2px); }
         .btn-secondary { background: transparent; color: var(--secondary-color); border: 2px solid var(--secondary-color); }
         .btn-secondary:hover { background: var(--secondary-color); color: white; }
-        .btn-technical { background: #27ae60; color: white; }
-        .btn-technical:hover { background: #219a52; transform: translateY(-2px); }
+        .btn-technical { background: var(--accent-color); color: white; }
+        .btn-technical:hover { background: #8C6239; transform: translateY(-2px); }
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px); }
         .modal-content { background-color: white; margin: 5% auto; padding: 0; border-radius: 20px; width: 90%; max-width: 800px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: modalSlideIn 0.3s ease-out; }
         @keyframes modalSlideIn { from { opacity: 0; transform: translateY(-50px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -168,6 +179,12 @@
         .integration-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px; background: white; border-radius: 10px; border: 2px solid var(--secondary-color); }
         .integration-item { font-size: 0.75rem; padding: 4px 8px; }
         .modal-body li { margin-bottom: 6px; line-height: 1.3; color: #555; }
+        .beyond-card { display: grid; grid-template-columns: 1fr 1.3fr; background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+        .beyond-card img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; object-position: center 80%; display: block; }
+        .beyond-text { padding: 36px; font-size: 0.95rem; line-height: 1.7; align-self: center; }
+        .beyond-text p + p { margin-top: 16px; }
+        .beyond-text a { color: var(--accent-color); font-weight: 600; }
+        .photo-banner img { width: 100%; height: auto; display: block; }
         footer { background: var(--primary-color); color: white; text-align: center; padding: 40px 0; }
         .contact-item { display: flex; align-items: center; justify-content: center; color: white; padding: 12px; background: rgba(255,255,255,0.1); border-radius: 50%; transition: all 0.3s ease; backdrop-filter: blur(10px); width: 45px; height: 45px; font-size: 1.2rem; cursor: pointer; border: none; }
         .contact-item:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
@@ -178,19 +195,27 @@
         /* Train responsive distances handled by JS */
 
         @media (max-width: 768px) {
-            header { min-height: 40vh; padding: 40px 0; }
-            .desktop-text { display: none; } .mobile-text { display: inline; }
-            .header-content h1 { font-size: 2.3rem; }
-            .header-content > p:not(.header-subtitle) { font-size: 1rem; white-space: nowrap; }
-            .header-subtitle { font-size: 0.85rem !important; line-height: 1.4; white-space: normal; }
-            .nav-links { flex-direction: column; gap: 10px; text-align: center; }
+            header { min-height: 0; height: 480px; align-items: center; background-position: 33% center; }
+            header::before { background: linear-gradient(90deg, rgba(20,38,56,0.75) 0%, rgba(20,38,56,0.45) 45%, rgba(20,38,56,0) 65%); }
+            .hero-text { text-align: left; max-width: 52%; }
+            .hero-text h1 { font-size: 2.1rem; line-height: 1.15; }
+            .hero-text h1::after { margin: 10px 0 0; width: 48px; }
+            .hero-tagline { font-size: 0.95rem; margin-bottom: 20px; }
+            .hero-actions { flex-direction: column; gap: 10px; max-width: 150px; margin: 0; }
+            header .btn { padding: 8px 12px !important; font-size: 0.8rem; }
+            .beyond-card { grid-template-columns: 1fr; }
+            .beyond-card img { min-height: 0; height: auto; }
+            .beyond-text { padding: 24px; font-size: 0.85rem; }
+            .nav-links { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px; }
+            .nav-links a { padding: 6px 10px; font-size: 0.85rem; }
+            .nav-content { padding: 8px 0; }
             .about-text { text-align: left; padding: 20px; font-size: 0.85rem; line-height: 1.7; }
             .timeline-line { display: none; }
             .horizontal-timeline::after { display: none; }
             .timeline-items { flex-direction: column; gap: 28px; padding: 0 5%; align-items: center; }
             .timeline-point { max-width: 100%; width: 100%; flex-direction: row; text-align: left; align-items: center; }
             .timeline-info { margin-top: 0; margin-left: 20px; text-align: left; flex: 1; width: auto; padding: 12px; }
-            .timeline-dot-horizontal { width: 35px; height: 35px; margin-bottom: 0; font-size: 16px; transform: translateY(0px); margin-right: 0; flex-shrink: 0; }
+            .timeline-dot-horizontal { width: 16px; height: 16px; margin-bottom: 0; font-size: 16px; transform: translateY(0px); margin-right: 0; flex-shrink: 0; }
             .timeline-dot-horizontal:hover { transform: scale(1.1); }
             .timeline-role { font-size: 0.85rem; white-space: normal; }
             .timeline-note { font-size: 0.65rem; }
@@ -227,18 +252,53 @@
             .vertical-arrow { display: none; }
             .integration-item { font-size: 0.7rem; padding: 4px 8px; }
         }
+        /* ===== Journey: line runs through the dots ===== */
+        .timeline-line { display: none; }
+        .horizontal-timeline { padding: 20px 0 10px; }
+        .timeline-items { gap: 0; padding: 0; }
+        .timeline-point { padding: 0 6px; }
+        .timeline-point::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: #D9C3A5; z-index: 0; }
+        .timeline-point:first-child::before { left: 50%; }
+        .timeline-point:last-child::before { right: 50%; background: none; border-top: 2px dashed #D9C3A5; height: 0; }
+        .timeline-dot-horizontal, .timeline-dot-horizontal.timeline-dot-upcoming { width: 18px; height: 18px; transform: none; margin: 0 0 16px; z-index: 1; box-shadow: 0 0 0 4px white; }
+        .timeline-dot-horizontal:hover { transform: scale(1.15); }
+        .timeline-info { margin-top: 0; }
+        @media (max-width: 768px) {
+            .timeline-items { gap: 0; padding: 0 2%; }
+            .timeline-point { padding: 10px 0; }
+            .timeline-point::before { top: 0; bottom: 0; left: 8px; right: auto; width: 2px; height: auto; }
+            .timeline-point:first-child::before { top: 50%; left: 8px; }
+            .timeline-point:last-child::before { bottom: 50%; right: auto; border-top: none; border-left: 2px dashed #D9C3A5; width: 0; height: auto; }
+            .timeline-dot-horizontal, .timeline-dot-horizontal.timeline-dot-upcoming { width: 18px; height: 18px; margin: 0; }
+            .timeline-dot-horizontal:hover { transform: scale(1.15); }
+            .timeline-info { margin-left: 18px; }
+        }
+        .timeline-info { padding: 8px 8px 12px; }
+        .timeline-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 10px; }
+        @media (max-width: 768px) {
+            .timeline-info { display: flex; align-items: center; gap: 12px; padding: 8px; }
+            .timeline-photo { width: 84px; height: 84px; aspect-ratio: auto; flex-shrink: 0; margin: 0; }
+        }
+        .timeline-photo { cursor: zoom-in; }
+        .lightbox { position: fixed; inset: 0; background: rgba(15,25,35,0.88); display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 2000; padding: 20px; cursor: zoom-out; }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 10px; }
+        .lightbox p { color: #EEE; font-size: 0.9rem; margin-top: 12px; text-align: center; max-width: 560px; }
+        section, footer { scroll-margin-top: 70px; }
+        .journey-title { margin-top: 70px; }
+        .journey-title + .career-timeline { margin-top: 0; }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <h1>Kelly Xu</h1>
-                <p>From arbitration practice to legal NLP</p>
-                <p class="header-subtitle">
-                    <span class="desktop-text">Law + Data Science</span>
-                    <span class="mobile-text">Law + Data Science</span>
-                </p>
+    <header role="img" aria-label="Kaili Xu in Grand Teton National Park">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Kaili Xu</h1>
+                <p class="hero-tagline">Five years across arbitration and legal tech</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="https://www.linkedin.com/in/kailixuarb" target="_blank">LinkedIn</a>
+                    <a class="btn btn-secondary" href="#contact">Contact</a>
+                </div>
             </div>
         </div>
     </header>
@@ -249,6 +309,7 @@
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
                     <li><a href="#projects">Projects</a></li>
+                    <li><a href="#beyond">Beyond Work</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -260,48 +321,55 @@
             <h2 class="section-title">About Me</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>I started in law and moved toward technology, working across <span class="highlight">legal practice</span>, <span class="highlight">product design</span>, and <span class="highlight">data analysis</span>. After earning my Master's degrees in Law, I began my career as a <strong>⚖️ Case Secretary</strong>, where I observed how the confidentiality and procedural complexity of online arbitration can make it difficult for parties—especially those unfamiliar with the process—to fully understand their rights and obligations. Knowing there was room for digitization, I decided to apply technology toward improving dispute resolution workflows.</p>
-                    <p>Motivated by that goal, I transitioned into the legal tech industry as a <strong>💻 Legal Product Engineer</strong>. I mapped arbitration workflows into prototypes and drafted detailed requirements. By applying <span class="highlight">regex-based extraction systems</span>, <span class="highlight">conditional logic</span>, and <span class="highlight">dependency parsing</span> to analyze judicial documents and collaborating with designers and developers to enhance <span class="highlight">search and analytics tools</span>, I witnessed how technology greatly improved the predictability of dispute outcomes for all parties—this significantly boosted my sense of accomplishment.</p>
-                    <p>To further develop my technical skills, I joined an <strong>📊 academic research project</strong> on spatial–temporal analysis of COVID-19 spread across U.S. counties. I integrated and cleaned case, mobility, and demographic data, then developed <span class="highlight">regularized regression models</span> to examine how county characteristics influence mobility–transmission dynamics. During that period, relocating abroad with my husband brought considerable challenges, prompting me to reconsider what constitutes universally applicable professional skills and to clarify my learning objectives.</p>
-                    <p>These interdisciplinary experiences and adapting to a new life have motivated me to pursue computer science training. As a mother, I want to achieve meaningful results and set a positive example. My goal is to develop an agent-based legal assistant to improve the transparency and efficiency of <span class="highlight">arbitration procedures</span>. The system will integrate retrieval-augmented generation (RAG) with structured representations of legal rules and procedures to support tasks such as <span class="highlight">arbitration rule comparison</span> and <span class="highlight">preliminary case assessment</span>. Rather than relying solely on generative models, I aim to design workflows that combine document retrieval, rule-based reasoning, and tool-assisted analysis. A critical component of the system is a <span class="highlight">privacy-preserving pipeline</span>, including PII redaction and human-in-the-loop validation, to ensure compliance with data protection requirements. I intend to deploy this system using cloud-native, modular architectures, focusing on scalable and reliable deployment in <span class="highlight">real-world legal workflows</span>.</p>
+                    <p>I started in law and moved toward technology, working across <span class="highlight">legal practice</span>, <span class="highlight">product design</span>, and <span class="highlight">data analysis</span>. After earning my Master's degrees in Law, I began my career as a <strong>Case Secretary</strong>, where I observed how the confidentiality and procedural complexity of online arbitration can make it difficult for parties—especially those unfamiliar with the process—to fully understand their rights and obligations. Knowing there was room for digitization, I decided to apply technology toward improving dispute resolution workflows. Along the way, I also became an <strong>Associate of the Chartered Institute of Arbitrators (CIArb)</strong>.</p>
+                    <p>Motivated by that goal, I transitioned into the legal tech industry as a <strong>Legal Product Engineer</strong>. I mapped arbitration workflows into prototypes and drafted detailed requirements. By applying <span class="highlight">regex-based extraction systems</span>, <span class="highlight">conditional logic</span>, and <span class="highlight">dependency parsing</span> to analyze judicial documents and collaborating with designers and developers to enhance <span class="highlight">search and analytics tools</span>, I witnessed how technology greatly improved the predictability of dispute outcomes for all parties—this significantly boosted my sense of accomplishment.</p>
+                    <p>In 2023 I relocated to the United States with my family. Adapting to a new country led me to rethink which professional skills travel well across systems, and to set clearer learning goals. While balancing family responsibilities, I completed <strong>Georgia Tech's online courses on edX</strong> in <span class="highlight">Python</span>, <span class="highlight">data structures</span>, <span class="highlight">linear algebra</span>, and <span class="highlight">statistics</span>. In 2026 I also volunteered with Volunteer Alexandria to draft an AI use policy and staff guide, which the organization and its nonprofit partners have adopted.</p>
+                    <p>Working across law and technology has shown me how much well-organized data can improve dispute resolution, which led me to pursue formal study in analytics. As a mother, I want to achieve meaningful results and set a positive example. I have been admitted to Georgia Tech's <strong>Online Master of Science in Analytics (OMSA)</strong>, starting in Spring 2027. My goal is practical: bring together hands-on <span class="highlight">case administration</span> experience and <span class="highlight">data skills</span> to help arbitration institutions run cases more smoothly, track procedures more reliably, and give parties clearer information about where their case stands.</p>
                 </div>
 
+                <h2 class="section-title journey-title">My Journey</h2>
                 <div class="career-timeline">
-                    <h3 class="timeline-subtitle">🛤️ My Journey</h3>
                     <div class="horizontal-timeline">
                         <div class="timeline-line"></div>
                         <div class="timeline-items">
 
                             <div class="timeline-point">
-                                <div class="timeline-dot-horizontal">⚖️</div>
+                                <div class="timeline-dot-horizontal"></div>
                                 <div class="timeline-info">
-                                    <div class="timeline-date">06/2017 – 10/2019</div>
+                                    <img class="timeline-photo" src="images/journey-1.webp" alt="At my desk at the Harbin Arbitration Commission">
+                                    <div class="timeline-text"><div class="timeline-date">06/2017 – 10/2019</div>
                                     <div class="timeline-role">Case Secretary</div>
+                                    <div class="timeline-org">Harbin Arbitration Commission</div></div>
                                 </div>
                             </div>
 
                             <div class="timeline-point">
-                                <div class="timeline-dot-horizontal">💻</div>
+                                <div class="timeline-dot-horizontal"></div>
                                 <div class="timeline-info">
-                                    <div class="timeline-date">10/2019 – 11/2022</div>
+                                    <img class="timeline-photo" src="images/journey-2.webp" data-full="images/journey-2-full.webp" alt="At the China Chamber of International Commerce Building in Beijing, home of CIETAC, during a 2020 project visit">
+                                    <div class="timeline-text"><div class="timeline-date">10/2019 – 11/2022</div>
                                     <div class="timeline-role">Legal Product Engineer</div>
+                                    <div class="timeline-org">Beijing Huayu Yuandian (legal tech)</div></div>
                                 </div>
                             </div>
 
                             <div class="timeline-point">
-                                <div class="timeline-dot-horizontal">📊</div>
+                                <div class="timeline-dot-horizontal"></div>
                                 <div class="timeline-info">
-                                    <div class="timeline-date">02/2024 – 08/2024</div>
-                                    <div class="timeline-role">Research Assistant <span class="timeline-note">(Unpaid)</span></div>
+                                    <img class="timeline-photo" src="images/journey-3.webp" alt="Cover of the AI Use Policy I drafted for Volunteer Alexandria">
+                                    <div class="timeline-text"><div class="timeline-date">03/2026</div>
+                                    <div class="timeline-role">AI Policy Volunteer</div>
+                                    <div class="timeline-org">Volunteer Alexandria</div></div>
                                 </div>
                             </div>
 
-                            <!-- ===== NEW: AI Policy Volunteer ===== -->
                             <div class="timeline-point">
-                                <div class="timeline-dot-horizontal timeline-dot-present">🤖</div>
+                                <div class="timeline-dot-horizontal timeline-dot-upcoming"></div>
                                 <div class="timeline-info">
-                                    <div class="timeline-date">03/2026 – Present</div>
-                                    <div class="timeline-role">AI Policy Volunteer <span class="timeline-note">(Unpaid)</span></div>
+                                    <img class="timeline-photo" src="images/journey-4.webp" alt="My Georgia Tech BuzzCard">
+                                    <div class="timeline-text"><div class="timeline-date">01/2027</div>
+                                    <div class="timeline-role">M.S. in Analytics</div>
+                                    <div class="timeline-org">Georgia Tech (OMSA)</div></div>
                                 </div>
                             </div>
 
@@ -318,7 +386,7 @@
             <div class="projects-grid">
                 <div class="project-card">
                     <div class="project-header">
-                        <h3>⚖️ Arbitration Clause Checker</h3>
+                        <h3>Arbitration Clause Checker</h3>
                     </div>
                     <div class="project-content">
                         <p class="project-description">Bilingual (EN/CN) NLP tool detecting drafting defects in international arbitration clauses, combining jurisdiction-specific rule engines with a machine-learning classifier.</p>
@@ -335,7 +403,7 @@
                             <span class="tech-tag">📝 NLP</span>
                         </div>
                         <div class="demo-section">
-                            <h5>🎬 Live Demo</h5>
+                            <h5>Live Demo</h5>
                             <div class="demo-content">
                                 <img src="https://github.com/kellyxu1122/my-website/blob/main/ArbitrationClauseChecker.gif?raw=true" alt="Arbitration Clause Checker Demo" class="demo-gif image-clickable">
                                 <p class="demo-caption">Flags drafting defects in real time (EN/CN). Click to view full size.</p>
@@ -352,7 +420,7 @@
 
                 <div class="project-card">
                     <div class="project-header">
-                        <h3>⚙️ Arbitration Case Management System</h3>
+                        <h3>Arbitration Case Management System</h3>
                     </div>
                     <div class="project-content">
                         <p class="project-description">Full-lifecycle case management system for a leading arbitration institution, serving every party in a case from filing to award. Covers case intake, hearing management, and award issuance.</p>
@@ -370,7 +438,7 @@
                             <span class="tech-tag">📊 Tableau</span>
                         </div>
                         <div class="demo-section">
-                            <h5>🎨 System Prototypes</h5>
+                            <h5>System Prototypes</h5>
                             <div class="demo-content">
                                 <div class="demo-grid">
                                     <div class="demo-grid-item">
@@ -396,7 +464,7 @@
 
                 <div class="project-card">
                     <div class="project-header">
-                        <h3>📚 Legal Case Analysis Platform</h3>
+                        <h3>Legal Case Analysis Platform</h3>
                     </div>
                     <div class="project-content">
                         <p class="project-description">A legal research and analytics platform built on large-scale judicial data, using knowledge graphs and semantic retrieval to turn unstructured court decisions into structured, searchable intelligence for legal professionals.</p>
@@ -412,7 +480,7 @@
                             <span class="tech-tag">🔍 Semantic Search</span>
                         </div>
                         <div class="demo-section">
-                            <h5>🎬 System Demo</h5>
+                            <h5>System Demo</h5>
                             <div class="demo-content">
                                 <img src="https://github.com/kellyxu1122/my-website/blob/main/LegalCaseAnalysisPlatform.gif?raw=true" alt="Legal Case Analysis Platform Demo" class="demo-gif image-clickable">
                                 <p class="demo-caption">Click to view full size</p>
@@ -429,7 +497,7 @@
 
                 <div class="project-card">
                     <div class="project-header">
-                        <h3>⚖️ Litigation Risk Analysis Platform</h3>
+                        <h3>Litigation Risk Analysis Platform</h3>
                     </div>
                     <div class="project-content">
                         <p class="project-description">A judicial analytics platform developed for a specialized internet court, analyzing decision patterns, claim adoption rates, and monetary award distributions.</p>
@@ -445,7 +513,7 @@
                             <span class="tech-tag">⚖️ Judicial Outcome Analytics</span>
                         </div>
                         <div class="demo-section">
-                            <h5>🎬 System Demo</h5>
+                            <h5>System Demo</h5>
                             <div class="demo-content">
                                 <img src="https://github.com/kellyxu1122/my-website/blob/main/LitigationRiskAnalysisPlatform.gif?raw=true" alt="Litigation Risk Analysis Platform Demo" class="demo-gif image-clickable">
                                 <p class="demo-caption">Click to view full size</p>
@@ -462,39 +530,23 @@
             </div>
         </div>
 
-                <div class="project-card" style="grid-column: 1 / -1; max-width: 585px; margin: 0 auto; width: 100%;">
-                    <div class="project-header">
-                        <h3>🦠 COVID-19 Mobility-Transmission Analysis</h3>
-                    </div>
-                    <div class="project-content">
-                        <p class="project-description">Spatial-temporal analysis of COVID-19 spread using static county characteristics and dynamic mobility data to understand transmission patterns across U.S. counties.</p>
-                        <div class="project-responsibilities">
-                            <div class="responsibilities-title">My Contributions:</div>
-                            • Integrated case data, mobility trends, and county demographics with per-capita conversion, imputation, and temporal alignment<br>
-                            • Tested multiple lag periods to identify the optimal structure between mobility shifts and case surges<br>
-                            • Built Ridge, Lasso, and Elastic Net models with cross-validation across demographics, healthcare, and climate predictors
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-tag">📊 Statistical Analysis</span>
-                            <span class="tech-tag">🔍 Ridge/Lasso/Elastic Net</span>
-                            <span class="tech-tag">✅ Cross-validation</span>
-                        </div>
-                        <div class="demo-section">
-                            <h5>📊 Key Research Finding</h5>
-                            <div class="demo-content">
-                                <img src="https://github.com/user-attachments/assets/2a163ce9-64b1-4413-876f-832eaff51da4" alt="The Privilege of Staying Home - COVID-19 Mobility Analysis" class="demo-gif image-clickable">
-                                <p class="demo-caption">Click to view full size</p>
-                            </div>
-                        </div>
-                        <div class="project-links">
-                            <div class="link-row">
-                                <a href="https://github.com/kellyxu1122/Covid19_US_SpatialTemporal" class="btn btn-primary" target="_blank">🔗 GitHub Repository</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
+
+    <section id="beyond">
+        <div class="container">
+            <h2 class="section-title">Beyond Work</h2>
+            <div class="beyond-card">
+                <img src="images/hulunbuir.webp" alt="Grassland and river in Hulunbuir, Inner Mongolia">
+                <div class="beyond-text">
+                    <p>I'm from Hulunbuir in Inner Mongolia, a region of open grasslands in northern China. I'm Daur, one of China's smaller ethnic groups, known for its folk songs and traditions, and for a traditional stick-and-ball game, beikou, that made our hometown known as the cradle of field hockey in China. I love singing, and hiking on sunny days when the trails smell of wildflowers.</p>
+                    <p>I volunteer with the <a href="https://bridgewayculturalfoundation.org/" target="_blank">Bridgeway Cultural Foundation</a>, a nonprofit that helps living cultural traditions reach new audiences. It's a cause close to my own heritage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="photo-banner"><img src="images/horses-banner.webp" alt="Horses grazing below the Teton Range"></div>
 
     <footer id="contact">
         <div class="container">
@@ -502,8 +554,8 @@
                 <h2 style="margin: 0;">Contact</h2>
                 <button class="contact-item copy-tooltip" id="emailButton" title="Click to copy email address" onclick="copyEmail()" data-tooltip="Click to copy email address">✉️</button>
             </div>
-            <p style="margin-bottom: 30px;">Available for discussions and research collaboration. Feel free to reach out.</p>
-            <p style="margin-top: 30px; opacity: 0.7; font-size: 0.75rem; line-height: 1.4;">Notice: All professional work documented was completed in China prior to my current stay in the US.<br>Academic purposes only. © 2026 Kelly Xu. All rights reserved.</p>
+            <p style="margin-bottom: 30px;">Happy to connect. Feel free to reach out.</p>
+            <p style="margin-top: 30px; opacity: 0.7; font-size: 0.75rem; line-height: 1.4;">© 2026 Kaili Xu. All rights reserved.</p>
         </div>
     </footer>
 
@@ -675,6 +727,20 @@
         window.addEventListener('load', updateTrainDistance);
         window.addEventListener('resize', updateTrainDistance);
         setTimeout(updateTrainDistance, 300);
+    </script>
+    <div class="lightbox" id="lightbox"><img alt=""><p></p></div>
+    <script>
+        (function () {
+            var lb = document.getElementById('lightbox');
+            document.querySelectorAll('.timeline-photo').forEach(function (img) {
+                img.addEventListener('click', function () {
+                    lb.querySelector('img').src = img.dataset.full || img.src;
+                    lb.querySelector('p').textContent = img.alt;
+                    lb.classList.add('open');
+                });
+            });
+            lb.addEventListener('click', function () { lb.classList.remove('open'); });
+        })();
     </script>
 </body>
 </html>
