@@ -432,12 +432,12 @@
                         <h3>Arbitration Clause Checker</h3>
                     </div>
                     <div class="project-content">
-                        <p class="project-description">Bilingual (EN/CN) NLP tool detecting drafting defects in international arbitration clauses, combining jurisdiction-specific rule engines with a machine-learning classifier.</p>
+                        <p class="project-description">Reviews English and Chinese arbitration clauses for defects that can make them unenforceable, citing the rule or case behind each finding.</p>
                         <div class="project-responsibilities">
                             <div class="responsibilities-title">My Contributions:</div>
-                            • Designed two independent rule engines (common law vs. PRC Arbitration Law) to prevent cross-jurisdictional misclassification<br>
-                            • Built a 360-clause labeled dataset under a written labeling guideline and a 51-clause held-out benchmark; trained a TF-IDF + Logistic Regression classifier (89% nested cross-validation)<br>
-                            • Wrote 27 unit and regression tests; rebuilt the demo to run entirely in the browser, with no server
+                            • Built two separate rule engines, one for international institutional practice and one for the PRC Arbitration Law, with each check grounded in a statute, rule or court decision<br>
+                            • Trained a TF-IDF + logistic regression classifier on 360 labeled clauses as a second opinion<br>
+                            • Validated on 51 clauses kept out of development, including published model clauses: the rules got 80% right on the first run
                         </div>
                         <div class="tech-stack">
                             <span class="tech-tag">🐍 Python</span>
