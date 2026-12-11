@@ -207,7 +207,8 @@
             .beyond-card img { min-height: 0; height: auto; }
             .beyond-text { padding: 24px; font-size: 0.85rem; }
             .nav-links { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px; }
-            .nav-links a { padding: 6px 10px; font-size: 0.85rem; }
+            .nav-links { flex-wrap: nowrap !important; }
+            .nav-links a { padding: 6px 7px; font-size: 0.8rem; white-space: nowrap; }
             .nav-content { padding: 8px 0; }
             .about-text { text-align: left; padding: 20px; font-size: 0.85rem; line-height: 1.7; }
             .timeline-line { display: none; }
@@ -284,7 +285,7 @@
         .lightbox.open { display: flex; }
         .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 10px; }
         .lightbox p { color: #EEE; font-size: 0.9rem; margin-top: 12px; text-align: center; max-width: 560px; }
-        section, footer { scroll-margin-top: 70px; }
+        section, footer, #journey { scroll-margin-top: 70px; }
         .journey-title { margin-top: 70px; }
         .journey-title + .career-timeline { margin-top: 0; }
         .contact-title { margin: 0 0 22px; font-size: 1.8rem; }
@@ -349,6 +350,7 @@
             <div class="nav-content">
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
+                    <li><a href="#journey">Journey</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#beyond">Beyond Work</a></li>
                     <li><a href="#contact">Contact</a></li>
@@ -368,7 +370,7 @@
                     <p>Working across law and technology has shown me how much well-organized data can improve dispute resolution, which led me to pursue formal study in analytics. As a mother, I want to achieve meaningful results and set a positive example. I have been admitted to Georgia Tech's <strong>Online Master of Science in Analytics (OMSA)</strong>, starting in Spring 2027. My goal is practical: bring together hands-on <span class="highlight">case administration</span> experience and <span class="highlight">data skills</span> to help arbitration institutions run cases more smoothly, track procedures more reliably, and give parties clearer information about where their case stands.</p>
                 </div>
 
-                <h2 class="section-title journey-title">My Journey</h2>
+                <h2 class="section-title journey-title" id="journey">My Journey</h2>
                 <div class="career-timeline">
                     <div class="horizontal-timeline">
                         <div class="timeline-line"></div>
