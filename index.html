@@ -287,6 +287,38 @@
         section, footer { scroll-margin-top: 70px; }
         .journey-title { margin-top: 70px; }
         .journey-title + .career-timeline { margin-top: 0; }
+        .contact-title { margin: 0 0 22px; font-size: 1.8rem; }
+        .contact-actions { display: flex; justify-content: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+        .contact-btn { display: inline-block; min-width: 130px; padding: 10px 22px; border: 1.5px solid rgba(255,255,255,0.85); border-radius: 999px; color: white; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s ease; }
+        .contact-btn:hover { background: white; color: var(--primary-color); }
+        .contact-note { margin: 0 0 18px; }
+        .copyright { margin: 0; opacity: 0.7; font-size: 0.8rem; }
+        @media (max-width: 768px) { header { background-image: url('images/hero-bg-m.webp'); } }
+        /* ===== Cinematic hero ===== */
+        header { background: none !important; isolation: isolate; overflow: hidden; }
+        header::after { content: ''; position: absolute; inset: 0; z-index: -2; background: url('images/hero-bg.webp') center 35% / cover no-repeat; animation: heroZoom 14s ease-out both; }
+        header::before { z-index: -1; background: linear-gradient(90deg, rgba(12,24,36,0.70) 0%, rgba(12,24,36,0.30) 45%, rgba(12,24,36,0) 70%), linear-gradient(0deg, rgba(12,24,36,0.35) 0%, rgba(12,24,36,0) 30%); }
+        @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+        .hero-text > * { animation: heroFade 1.2s ease-out both; }
+        .hero-text > *:nth-child(2) { animation-delay: 0.25s; }
+        .hero-text > *:nth-child(3) { animation-delay: 0.5s; }
+        @keyframes heroFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .hero-text h1 { font-size: 4.4rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.05; }
+        .hero-text h1::after { width: 48px; height: 1px; background: rgba(255,255,255,0.8); margin-top: 22px; }
+        .hero-tagline { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.28em; opacity: 0.92; margin: 22px 0 34px; }
+        header .btn { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.72rem; font-weight: 600; padding: 12px 22px; }
+        header .btn-primary { background: rgba(255,255,255,0.95); }
+        .m-br { display: none; }
+        @media (max-width: 768px) { .m-br { display: inline; } }
+        @media (prefers-reduced-motion: reduce) { header::after, .hero-text > * { animation: none; } }
+        @media (max-width: 768px) {
+            header::after { background-image: url('images/hero-bg-m.webp'); background-position: 33% center; }
+            header::before { background: linear-gradient(90deg, rgba(12,24,36,0.75) 0%, rgba(12,24,36,0.45) 45%, rgba(12,24,36,0) 65%); }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text h1::after { margin: 14px 0 0; }
+            .hero-tagline { font-size: 0.66rem; letter-spacing: 0.13em; margin: 14px 0 22px; line-height: 1.7; max-width: none; white-space: nowrap; }
+            header .btn { font-size: 0.65rem !important; letter-spacing: 0.14em; }
+        }
     </style>
 </head>
 <body>
@@ -294,7 +326,7 @@
         <div class="container hero-grid">
             <div class="hero-text">
                 <h1>Kaili Xu</h1>
-                <p class="hero-tagline">Five years across arbitration and legal tech</p>
+                <p class="hero-tagline">Five years across <br class="m-br">arbitration and legal tech</p>
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="https://www.linkedin.com/in/kailixuarb" target="_blank">LinkedIn</a>
                     <a class="btn btn-secondary" href="#contact">Contact</a>
@@ -323,7 +355,7 @@
                 <div class="about-text">
                     <p>I started in law and moved toward technology, working across <span class="highlight">legal practice</span>, <span class="highlight">product design</span>, and <span class="highlight">data analysis</span>. After earning my Master's degrees in Law, I began my career as a <strong>Case Secretary</strong>, where I observed how the confidentiality and procedural complexity of online arbitration can make it difficult for parties—especially those unfamiliar with the process—to fully understand their rights and obligations. Knowing there was room for digitization, I decided to apply technology toward improving dispute resolution workflows. Along the way, I also became an <strong>Associate of the Chartered Institute of Arbitrators (CIArb)</strong>.</p>
                     <p>Motivated by that goal, I transitioned into the legal tech industry as a <strong>Legal Product Engineer</strong>. I mapped arbitration workflows into prototypes and drafted detailed requirements. By applying <span class="highlight">regex-based extraction systems</span>, <span class="highlight">conditional logic</span>, and <span class="highlight">dependency parsing</span> to analyze judicial documents and collaborating with designers and developers to enhance <span class="highlight">search and analytics tools</span>, I witnessed how technology greatly improved the predictability of dispute outcomes for all parties—this significantly boosted my sense of accomplishment.</p>
-                    <p>In 2023 I relocated to the United States with my family. Adapting to a new country led me to rethink which professional skills travel well across systems, and to set clearer learning goals. While balancing family responsibilities, I completed <strong>Georgia Tech's online courses on edX</strong> in <span class="highlight">Python</span>, <span class="highlight">data structures</span>, <span class="highlight">linear algebra</span>, and <span class="highlight">statistics</span>. In 2026 I also volunteered with Volunteer Alexandria to draft an AI use policy and staff guide, which the organization and its nonprofit partners have adopted.</p>
+                    <p>In 2023 I relocated to the United States with my family. Adapting to a new country led me to rethink which professional skills travel well across systems, and to set clearer learning goals. While balancing family responsibilities, I completed <strong>Georgia Tech</strong>'s online courses on edX in <span class="highlight">Python</span>, <span class="highlight">data structures</span>, <span class="highlight">linear algebra</span>, and <span class="highlight">statistics</span>. In 2026 I also volunteered with Volunteer Alexandria to draft an AI use policy and staff guide, which the organization and its nonprofit partners have adopted.</p>
                     <p>Working across law and technology has shown me how much well-organized data can improve dispute resolution, which led me to pursue formal study in analytics. As a mother, I want to achieve meaningful results and set a positive example. I have been admitted to Georgia Tech's <strong>Online Master of Science in Analytics (OMSA)</strong>, starting in Spring 2027. My goal is practical: bring together hands-on <span class="highlight">case administration</span> experience and <span class="highlight">data skills</span> to help arbitration institutions run cases more smoothly, track procedures more reliably, and give parties clearer information about where their case stands.</p>
                 </div>
 
@@ -546,16 +578,17 @@
         </div>
     </section>
 
-    <div class="photo-banner"><img src="images/horses-banner.webp" alt="Horses grazing below the Teton Range"></div>
+    <div class="photo-banner"><img src="images/horses-banner.webp" srcset="images/horses-banner-m.webp 1200w, images/horses-banner.webp 2576w" sizes="100vw" alt="Horses grazing below the Teton Range"></div>
 
     <footer id="contact">
         <div class="container">
-            <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
-                <h2 style="margin: 0;">Contact</h2>
-                <button class="contact-item copy-tooltip" id="emailButton" title="Click to copy email address" onclick="copyEmail()" data-tooltip="Click to copy email address">✉️</button>
+            <h2 class="contact-title">Contact</h2>
+            <div class="contact-actions">
+                <a class="contact-btn" href="mailto:kailixu1122@gmail.com">Email me</a>
+                <a class="contact-btn" href="https://www.linkedin.com/in/kailixuarb" target="_blank">LinkedIn</a>
             </div>
-            <p style="margin-bottom: 30px;">Happy to connect. Feel free to reach out.</p>
-            <p style="margin-top: 30px; opacity: 0.7; font-size: 0.75rem; line-height: 1.4;">© 2026 Kaili Xu. All rights reserved.</p>
+            <p class="contact-note">Happy to connect. Feel free to reach out.</p>
+            <p class="copyright">© 2026 Kaili Xu. All rights reserved.</p>
         </div>
     </footer>
 
