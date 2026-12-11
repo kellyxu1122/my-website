@@ -319,6 +319,15 @@
             .hero-tagline { font-size: 0.66rem; letter-spacing: 0.13em; margin: 14px 0 22px; line-height: 1.7; max-width: none; white-space: nowrap; }
             header .btn { font-size: 0.65rem !important; letter-spacing: 0.14em; }
         }
+        /* ===== Premium lightbox ===== */
+        .lightbox { display: flex !important; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s; background: rgba(10,16,22,0.92); backdrop-filter: blur(6px); padding: 5vh 5vw; }
+        .lightbox.open { opacity: 1; visibility: visible; }
+        .lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; transform: scale(0.97); transition: transform 0.35s ease; }
+        .lightbox.open figure { transform: scale(1); }
+        .lightbox img { max-width: 90vw; max-height: 80vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); image-rendering: auto; }
+        .lightbox figcaption { color: rgba(255,255,255,0.85); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 0.95rem; margin-top: 16px; text-align: center; max-width: 600px; letter-spacing: 0.02em; }
+        .lightbox-close { position: absolute; top: 18px; right: 22px; background: none; border: none; color: rgba(255,255,255,0.8); font-size: 2.2rem; line-height: 1; cursor: pointer; font-weight: 300; }
+        .lightbox-close:hover { color: white; }
     </style>
 </head>
 <body>
@@ -368,7 +377,7 @@
                             <div class="timeline-point">
                                 <div class="timeline-dot-horizontal"></div>
                                 <div class="timeline-info">
-                                    <img class="timeline-photo" src="images/journey-1.webp" alt="At my desk at the Harbin Arbitration Commission">
+                                    <img class="timeline-photo" src="images/journey-1.webp" data-full="images/journey-1-full.webp" alt="At my desk at the Harbin Arbitration Commission">
                                     <div class="timeline-text"><div class="timeline-date">06/2017 – 10/2019</div>
                                     <div class="timeline-role">Case Secretary</div>
                                     <div class="timeline-org">Harbin Arbitration Commission</div></div>
@@ -388,7 +397,7 @@
                             <div class="timeline-point">
                                 <div class="timeline-dot-horizontal"></div>
                                 <div class="timeline-info">
-                                    <img class="timeline-photo" src="images/journey-3.webp" alt="Cover of the AI Use Policy I drafted for Volunteer Alexandria">
+                                    <img class="timeline-photo" src="images/journey-3.webp" data-full="images/journey-3-full.webp" alt="Cover of the AI Use Policy I drafted for Volunteer Alexandria">
                                     <div class="timeline-text"><div class="timeline-date">03/2026</div>
                                     <div class="timeline-role">AI Policy Volunteer</div>
                                     <div class="timeline-org">Volunteer Alexandria</div></div>
@@ -398,7 +407,7 @@
                             <div class="timeline-point">
                                 <div class="timeline-dot-horizontal timeline-dot-upcoming"></div>
                                 <div class="timeline-info">
-                                    <img class="timeline-photo" src="images/journey-4.webp" alt="My Georgia Tech BuzzCard">
+                                    <img class="timeline-photo" src="images/journey-4.webp" data-full="images/journey-4-full.webp" alt="My Georgia Tech BuzzCard">
                                     <div class="timeline-text"><div class="timeline-date">01/2027</div>
                                     <div class="timeline-role">M.S. in Analytics</div>
                                     <div class="timeline-org">Georgia Tech (OMSA)</div></div>
@@ -761,18 +770,23 @@
         window.addEventListener('resize', updateTrainDistance);
         setTimeout(updateTrainDistance, 300);
     </script>
-    <div class="lightbox" id="lightbox"><img alt=""><p></p></div>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button class="lightbox-close" aria-label="Close">&times;</button><figure><img alt=""><figcaption></figcaption></figure></div>
     <script>
         (function () {
             var lb = document.getElementById('lightbox');
             document.querySelectorAll('.timeline-photo').forEach(function (img) {
                 img.addEventListener('click', function () {
-                    lb.querySelector('img').src = img.dataset.full || img.src;
-                    lb.querySelector('p').textContent = img.alt;
+                    var big = lb.querySelector('img');
+                    big.src = img.dataset.full || img.src;
+                    big.alt = img.alt;
+                    lb.querySelector('figcaption').textContent = img.alt;
                     lb.classList.add('open');
+                    document.body.style.overflow = 'hidden';
                 });
             });
-            lb.addEventListener('click', function () { lb.classList.remove('open'); });
+            function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+            lb.addEventListener('click', close);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
         })();
     </script>
 </body>
