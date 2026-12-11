@@ -153,7 +153,7 @@
     <textarea id="clause" placeholder="Paste or type an arbitration clause here..."></textarea>
     <div class="actions">
       <button class="btn" id="go" type="button">Check clause</button>
-      <span class="try">No clause at hand? <button type="button" class="ex-run" id="try-sample">Try an example &rsaquo;</button></span>
+      <span class="try"><span id="try-q">No clause at hand?</span> <button type="button" class="ex-run" id="try-sample">Try an example &rsaquo;</button></span>
     </div>
   </section>
 
@@ -258,10 +258,10 @@ const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&l
 const UI = {
   en: { good: SAMPLES.EN_GOOD, bad: SAMPLES.EN_BAD, none: '— or paste your own clause below —',
         goodLbl: 'Well-drafted examples', badLbl: 'Defective examples',
-        ph: 'Paste or type an arbitration clause here...', btn: 'Check clause' },
+        ph: 'Paste or type an arbitration clause here...', btn: 'Check clause', tryQ: 'No clause at hand?', tryA: 'Try an example ›' },
   cn: { good: SAMPLES.CN_GOOD, bad: SAMPLES.CN_BAD, none: '— 或在下方自行输入条款 —',
         goodLbl: '有效仲裁条款示例', badLbl: '无效仲裁条款示例',
-        ph: '在此粘贴或输入仲裁条款...', btn: '分析条款' },
+        ph: '在此粘贴或输入仲裁条款...', btn: '分析条款', tryQ: '手头没有条款？', tryA: '试试示例 ›' },
 };
 let lang = 'en';
 
@@ -289,16 +289,21 @@ function setLang(l) {
   fillSelect($('bad'), u.bad, u.none);
   $('clause').placeholder = u.ph;
   $('go').textContent = u.btn;
+  $('try-q').textContent = u.tryQ;
+  $('try-sample').textContent = u.tryA;
+  clearResults();
   const tag = l === 'cn' ? 'zh-CN' : 'en';
-  for (const id of ['clause', 'good', 'bad', 'good-lbl', 'bad-lbl', 'go']) $(id).lang = tag;
+  for (const id of ['clause', 'good', 'bad', 'good-lbl', 'bad-lbl', 'go', 'try-q', 'try-sample']) $(id).lang = tag;
   if (l === 'cn') getJieba();
 }
 
 $('tab-en').onclick = () => setLang('en');
 $('tab-cn').onclick = () => setLang('cn');
-$('good').onchange = (e) => { if (e.target.value) { $('bad').value = ''; $('clause').value = UI[lang].good[e.target.value]; } };
-$('bad').onchange = (e) => { if (e.target.value) { $('good').value = ''; $('clause').value = UI[lang].bad[e.target.value]; } };
-$('clause').oninput = () => { $('good').value = ''; $('bad').value = ''; };
+// A result belongs to the clause it was run on, so clear it when the clause changes.
+const clearResults = () => { $('results').innerHTML = ''; };
+$('good').onchange = (e) => { if (e.target.value) { $('bad').value = ''; $('clause').value = UI[lang].good[e.target.value]; clearResults(); } };
+$('bad').onchange = (e) => { if (e.target.value) { $('good').value = ''; $('clause').value = UI[lang].bad[e.target.value]; clearResults(); } };
+$('clause').oninput = () => { $('good').value = ''; $('bad').value = ''; clearResults(); };
 $('go').onclick = run;
 $('try-sample').onclick = () => {
   track('example-run', 'Example finding run');
